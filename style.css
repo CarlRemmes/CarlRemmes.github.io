@@ -415,3 +415,11 @@ html.dr-open{overflow:hidden}
 @media(max-width:600px){.ft-nav{display:grid;grid-template-columns:auto auto;gap:0 28px}}
 .dr-cv h2{text-align:left}
 .ft-nav{justify-items:start}.ft-nav button{text-align:left}
+/* schlicht: ohne Menü */
+.mtext p{margin-bottom:64px}
+.ft{padding:24px 0}
+.ft-simple{margin-top:0;padding-top:0}.ft-simple::before{display:none}
+@media(max-width:860px){.mtext p{margin-bottom:8px}}
+@media(max-width:600px){.ft-simple{flex-direction:row;justify-content:space-between}}
+@media(max-width:380px){.ft-simple{flex-direction:column;align-items:flex-start}}
+@media(max-width:600px){.ft-simple{align-items:center}}
