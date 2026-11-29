@@ -290,3 +290,4 @@ header{background:rgba(255,253,248,.92)}
 }
 @media(max-width:600px){.links{display:none}}
 main{overflow-x:clip}
+.tc .tag{position:absolute;top:18px;right:18px;font-size:11.5px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:#A33A62;background:#fff;border-radius:999px;padding:4px 11px}
