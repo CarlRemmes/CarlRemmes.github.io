@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=ed3f4d90">
+<link rel="stylesheet" href="style.css?v=fffd80a3">
 </head>
 <body>
 
@@ -24,48 +24,8 @@
       <a href="index.html#ehrenamt">Ehrenamt</a>
       <a href="index.html#kontakt">Kontakt</a>
     </nav>
-    <button class="menu-btn" type="button" data-open-menu aria-haspopup="dialog" aria-controls="menu" aria-label="Menü und Werdegang öffnen"><svg class="i" aria-hidden="true"xmlns="http://www.w3.org/2000/svg"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 6l16 0" /><path d="M4 12l16 0" /><path d="M4 18l16 0" /></svg></button>
   </div>
 </header>
-<dialog id="menu" class="drawer" aria-label="Menü">
-  <div class="dr-in">
-    <div class="dr-head">
-      <span class="ltile" aria-hidden="true"><span class="dots"><span></span><span></span><span></span></span></span>
-      <button class="dr-close" type="button" data-close-menu aria-label="Menü schließen"><svg class="i" aria-hidden="true"xmlns="http://www.w3.org/2000/svg"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg></button>
-    </div>
-    <nav class="dr-nav" aria-label="Menü">
-      <a href="index.html#was-ich-mache">Was ich mache <svg class="i" aria-hidden="true"xmlns="http://www.w3.org/2000/svg"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg></a>
-      <a href="index.html#ehrenamt">Ehrenamt <svg class="i" aria-hidden="true"xmlns="http://www.w3.org/2000/svg"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg></a>
-      <a href="index.html#kontakt">Kontakt <svg class="i" aria-hidden="true"xmlns="http://www.w3.org/2000/svg"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg></a>
-    </nav>
-    <section class="dr-cv" id="werdegang">
-      <h2>Werdegang</h2>
-      <ol class="tl">
-        <li><span class="tl-y">seit 2026</span><b>Lehramtsstudium</b><span class="tl-s">Deutsch und Philosophie, Universität Münster</span></li>
-        <li><span class="tl-y">2025 – 2026</span><b>Freiwilliges Soziales Jahr</b><span class="tl-s">an Schulen in Rheine</span></li>
-        <li><span class="tl-y">2024 – 2025</span><b>Bundesfreiwilligendienst</b><span class="tl-s">Bildung und Technik in Rheine</span></li>
-        <li><span class="tl-y">2021 – 2024</span><b>Ausbildung zum Verkäufer (IHK)</b><span class="tl-s">im Fahrradhandel</span></li>
-      </ol>
-    </section>
-    <a class="dr-mail" href="mailto:business@carlremmes.com?subject=Anfrage%20%C3%BCber%20carlremmes.com"><svg class="i" aria-hidden="true"xmlns="http://www.w3.org/2000/svg"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" /><path d="M3 7l9 6l9 -6" /></svg> E-Mail schreiben</a>
-  </div>
-</dialog>
-<script>
-(function(){
-  var d=document.getElementById('menu'),h=document.documentElement;
-  if(!d||!d.showModal)return;
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('[data-open-menu]');
-    if(!b||d.open)return;
-    d.showModal();h.classList.add('dr-open');d.scrollTop=0;
-    if(b.getAttribute('data-open-menu')==='cv')document.getElementById('werdegang').scrollIntoView({block:'start'});
-  });
-  d.addEventListener('close',function(){h.classList.remove('dr-open')});
-  d.addEventListener('click',function(e){
-    if(e.target===d||e.target.closest('[data-close-menu]')||e.target.closest('.dr-nav a'))d.close();
-  });
-})();
-</script>
 
 <main class="wrap">
   <div class="legal">
@@ -112,19 +72,7 @@
 </main>
 
 <footer class="ft">
-  <div class="wrap ft-in">
-    <a class="ft-brand" href="index.html#top" aria-label="Carl Remmes – nach oben">
-      <span class="ltile" aria-hidden="true"><span class="dots"><span></span><span></span><span></span></span></span>
-      <span class="bname">Carl Remmes<small>Rheine · Münster</small></span>
-    </a>
-    <nav class="ft-nav" aria-label="Fußzeile">
-      <a href="index.html#was-ich-mache">Was ich mache</a>
-      <a href="index.html#ehrenamt">Ehrenamt</a>
-      <button type="button" data-open-menu="cv">Werdegang</button>
-      <a href="index.html#kontakt">Kontakt</a>
-    </nav>
-  </div>
-  <div class="wrap ft-bottom">
+  <div class="wrap ft-bottom ft-simple">
     <span>© 2026 Carl Remmes</span>
     <span class="ft-legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
   </div>
