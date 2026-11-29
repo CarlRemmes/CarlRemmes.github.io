@@ -21,7 +21,7 @@
 <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=fffd80a3">
+<link rel="stylesheet" href="style.css?v=d4d926d0">
 <script type="application/ld+json">
 [{"@context":"https://schema.org","@type":"WebSite","name":"Carl Remmes","alternateName":"carlremmes.com","url":"https://carlremmes.com/"},
 {"@context":"https://schema.org","@type":"Person","name":"Carl Remmes","url":"https://carlremmes.com/","email":"mailto:business@carlremmes.com","description":"Lehramtsstudent in Münster aus Rheine, gestaltet Workshops rund um Bildung und Technik und engagiert sich ehrenamtlich.","knowsAbout":["Bildung","Technik","Informatik","Vielfalt","Amateurfunk"]}]
@@ -35,11 +35,6 @@
       <span class="ltile" aria-hidden="true"><span class="dots"><span></span><span></span><span></span></span></span>
       <span class="bname">Carl Remmes<small>Rheine · Münster</small></span>
     </a>
-    <nav class="links" aria-label="Hauptnavigation">
-      <a href="#was-ich-mache">Was ich mache</a>
-      <a href="#ehrenamt">Ehrenamt</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
   </div>
 </header>
 
@@ -171,14 +166,29 @@
   </div>
 </footer>
 
+<dialog id="cv" class="cvcard" aria-labelledby="cv-title">
+  <button class="cv-close" type="button" aria-label="Schließen"><svg class="i" aria-hidden="true"xmlns="http://www.w3.org/2000/svg"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg></button>
+  <span class="cv-kick">Psst … gefunden!</span>
+  <h2 id="cv-title" tabindex="-1" autofocus>Mein Werdegang</h2>
+  <ol class="tl">
+    <li><span class="tl-y">seit 2026</span><b>Lehramtsstudium</b><span class="tl-s">Deutsch und Philosophie, Universität Münster</span></li>
+    <li><span class="tl-y">2025 – 2026</span><b>Freiwilliges Soziales Jahr</b><span class="tl-s">an Schulen in Rheine</span></li>
+    <li><span class="tl-y">2024 – 2025</span><b>Bundesfreiwilligendienst</b><span class="tl-s">Bildung und Technik in Rheine</span></li>
+    <li><span class="tl-y">2021 – 2024</span><b>Ausbildung zum Verkäufer (IHK)</b><span class="tl-s">im Fahrradhandel</span></li>
+  </ol>
+</dialog>
 <script>
 (function(){
-  var a=document.querySelector('.arch'),h=a&&a.querySelector('.head'),t;
+  var a=document.querySelector('.arch'),h=a&&a.querySelector('.head'),d=document.getElementById('cv'),t,o;
   if(!h)return;
   h.addEventListener('click',function(){
     a.classList.remove('say');void a.offsetWidth;a.classList.add('say');
     clearTimeout(t);t=setTimeout(function(){a.classList.remove('say')},2200);
+    clearTimeout(o);
+    if(d&&d.showModal&&!d.open)o=setTimeout(function(){d.showModal()},650);
   });
+  if(!d)return;
+  d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.cv-close'))d.close()});
 })();
 </script>
 </body>
