@@ -26,6 +26,17 @@
 [{"@context":"https://schema.org","@type":"WebSite","name":"Carl Remmes","alternateName":"carlremmes.com","url":"https://carlremmes.com/"},
 {"@context":"https://schema.org","@type":"Person","name":"Carl Remmes","url":"https://carlremmes.com/","email":"mailto:business@carlremmes.com","description":"Lehramtsstudent in Münster aus Rheine, gestaltet Workshops rund um Bildung und Technik und engagiert sich ehrenamtlich.","knowsAbout":["Bildung","Technik","Informatik","Vielfalt","Amateurfunk"]}]
 </script>
+<script>
+(function(){
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  if(location.hash){
+    history.replaceState(null,'',location.pathname+location.search);
+    var top=function(){window.scrollTo(0,0)};
+    document.addEventListener('DOMContentLoaded',top);
+    window.addEventListener('load',top);
+  }
+})();
+</script>
 </head>
 <body>
 
