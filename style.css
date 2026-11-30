@@ -841,3 +841,16 @@ section.ap-hero.wrap{margin-top:0}
 @keyframes cue{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(7px)}}
 @media(max-width:860px){.ap-hero{min-height:calc(100vh - 81px);min-height:calc(100svh - 81px);padding-top:24px;padding-bottom:96px}}
 @media(prefers-reduced-motion:reduce){.ap-scroll{animation:none}}
+/* 3D-Druck: realistischer per Canvas */
+.mk-canvas{position:absolute;inset:0;display:none}
+.mk-media.live .mk-canvas{display:block}
+.mk-media.live .mk-art{display:none}
+.mk-media{background:linear-gradient(180deg,#fbfbfd 0%,#eef2f0 100%)}
+/* großes Symbol unten rechts auch für die kleinen Karten */
+.bento .ap-card{position:relative;overflow:hidden}
+.bento .ap-card:not(:first-child) .bn-art{width:190px;height:190px;right:-24px;bottom:-34px}
+.bn-pink{color:rgba(212,83,126,.11)}.bn-pink::before{background:radial-gradient(circle,rgba(212,83,126,.12),rgba(212,83,126,0) 65%)}
+.bn-green{color:rgba(29,158,117,.11)}.bn-green::before{background:radial-gradient(circle,rgba(29,158,117,.12),rgba(29,158,117,0) 65%)}
+.ap-card h3,.ap-card .ap-eyebrow,.ap-card .ap-ic{position:relative;z-index:1}
+.ap-plus{z-index:2}
+@media(max-width:860px){.bento .ap-card:not(:first-child) .bn-art{width:160px;height:160px}}
