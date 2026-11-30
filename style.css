@@ -447,3 +447,8 @@ html.dr-open{overflow:hidden}
 .arch.say .hero-mj{animation:mjnod .8s ease}
 @keyframes mjnod{0%,100%{transform:translateX(-50%) rotate(0)}30%{transform:translateX(-50%) rotate(-4deg)}65%{transform:translateX(-50%) rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){.arch.say .hero-mj{animation:none}}
+/* gezeichneter Avatar mit Winken */
+.hero-ill .wave{transform-box:fill-box;transform-origin:50% 100%;animation:wave 1.6s ease-in-out .8s 2}
+.arch.say .hero-ill .wave{animation:wave 1.2s ease-in-out}
+@keyframes wave{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}45%{transform:rotate(5deg)}70%{transform:rotate(-5deg)}}
+@media(prefers-reduced-motion:reduce){.hero-ill .wave{animation:none}}
