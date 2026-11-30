@@ -744,3 +744,68 @@ html.dlg-open{overflow:hidden}
  .apd[open]::backdrop,.cvcard[open]::backdrop,.apd.closing,.cvcard.closing,.apd.closing::backdrop,.cvcard.closing::backdrop{animation:none}
  .ap-open:active{transform:none}
 }
+
+/* Abwechslung statt 3er-Raster */
+/* A · Was ich mache: Bento */
+.ap-grid.bento{grid-template-columns:1.2fr 1fr;grid-template-rows:auto auto}
+.bento .ap-card:first-child{grid-row:1 / span 2;position:relative;overflow:hidden;min-height:520px}
+.bento .ap-card:first-child h3{font-size:clamp(30px,3.4vw,40px);max-width:11ch}
+.bento .ap-card:not(:first-child){min-height:250px}
+.bn-art{position:absolute;right:-34px;bottom:-40px;width:300px;height:300px;color:rgba(0,113,227,.09);pointer-events:none}
+.bn-art::before{content:"";position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,rgba(0,113,227,.12),rgba(0,113,227,0) 65%)}
+.bn-art svg{position:relative;width:100%;height:100%;stroke-width:1.2}
+/* B · Technik: breite Kachel + zwei halbe */
+.ap-make.bento2{grid-template-columns:1fr 1fr}
+.mk-wide{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:20px;padding:40px 40px 36px}
+.mk-wide h3{font-size:clamp(26px,2.8vw,32px)}
+.mk-wide p{font-size:17px;max-width:30ch}
+.mk-media{position:relative;height:240px;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#fff,#eef7f3)}
+.mk-media img{width:100%;height:100%;object-fit:cover;display:block}
+.mk-art{position:absolute;inset:0}
+.mk-art i{position:absolute;left:50%;height:12px;border-radius:6px;background:linear-gradient(90deg,#1D9E75,#2BC48F);opacity:0;animation:7s ease-out infinite}
+.mk-art .bed{position:absolute;left:50%;bottom:18px;width:280px;height:8px;margin-left:-140px;border-radius:4px;background:#c7d3ce}
+.mk-art .nz{position:absolute;left:50%;top:26px;width:30px;height:34px;margin-left:-15px;border-radius:6px 6px 10px 10px;background:#1d1d1f;animation:nz 1.6s ease-in-out infinite alternate}
+.mk-art .nz::after{content:"";position:absolute;left:11px;bottom:-8px;border:4px solid transparent;border-top:8px solid #1d1d1f}
+.mk-art .l0{animation-name:lay0}
+@keyframes lay0{0%,4%{opacity:0;transform:scaleX(.3)}9%{opacity:1;transform:none}86%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
+.mk-art .l1{animation-name:lay1}
+@keyframes lay1{0%,11%{opacity:0;transform:scaleX(.3)}16%{opacity:1;transform:none}86%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
+.mk-art .l2{animation-name:lay2}
+@keyframes lay2{0%,18%{opacity:0;transform:scaleX(.3)}23%{opacity:1;transform:none}86%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
+.mk-art .l3{animation-name:lay3}
+@keyframes lay3{0%,25%{opacity:0;transform:scaleX(.3)}30%{opacity:1;transform:none}86%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
+.mk-art .l4{animation-name:lay4}
+@keyframes lay4{0%,32%{opacity:0;transform:scaleX(.3)}37%{opacity:1;transform:none}86%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
+.mk-art .l5{animation-name:lay5}
+@keyframes lay5{0%,39%{opacity:0;transform:scaleX(.3)}44%{opacity:1;transform:none}86%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
+.mk-art .l6{animation-name:lay6}
+@keyframes lay6{0%,46%{opacity:0;transform:scaleX(.3)}51%{opacity:1;transform:none}86%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
+.mk-art .l7{animation-name:lay7}
+@keyframes lay7{0%,53%{opacity:0;transform:scaleX(.3)}58%{opacity:1;transform:none}86%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
+.mk-art .l8{animation-name:lay8}
+@keyframes lay8{0%,60%{opacity:0;transform:scaleX(.3)}65%{opacity:1;transform:none}86%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
+@keyframes nz{from{transform:translateX(-80px)}to{transform:translateX(80px)}}
+/* C · Ehrenamt: Liste */
+.ap-list{list-style:none;margin:0 auto;padding:6px 0;max-width:760px;background:var(--ap-gray);border-radius:24px}
+.ap-list li{position:relative}
+.ap-list li+li::before{content:"";position:absolute;left:86px;right:24px;top:0;height:1px;background:#e0e0e5}
+.ap-list a{display:flex;align-items:center;gap:18px;padding:18px 24px;text-decoration:none;color:inherit;border-radius:18px;transition:background .2s}
+.ap-list a:hover{background:#ececf0}
+.ap-list .ap-ic{margin:0;flex:none}
+.ap-list .tx{flex:1;min-width:0}
+.ap-list b{display:block;font-size:18px;letter-spacing:-.01em}
+.ap-list small{display:block;font-size:15px;color:var(--ap-text2)}
+.ap-list .ap-go{position:static;flex:none;color:var(--ap-blue)}
+.ap-list a:hover .ap-go{transform:translate(2px,-2px)}
+@media(max-width:860px){
+ .ap-grid.bento,.ap-make.bento2{grid-template-columns:1fr}
+ .bento .ap-card:first-child{grid-row:auto;min-height:300px}
+ .bento .ap-card:not(:first-child){min-height:0}
+ .bn-art{width:200px;height:200px;right:-26px;bottom:-30px}
+ .mk-wide{grid-template-columns:1fr;padding:28px 24px}
+ .mk-media{height:200px}
+ .ap-list a{padding:16px 18px;gap:14px}
+ .ap-list li+li::before{left:76px;right:18px}
+}
+@media(prefers-reduced-motion:reduce){.mk-art i{animation:none;opacity:1}.mk-art .nz{animation:none}}
+.ap-list .ap-go{transition:transform .2s}
