@@ -572,3 +572,56 @@ h1,h2,h3{font-family:inherit}
  .ap-dark{padding:48px 22px 52px;border-radius:24px}
  .ft{margin-top:72px}
 }
+
+/* ===== Animationen und neue Inhalte ===== */
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js [data-r].in{opacity:1;transform:none}
+.ap-hero{position:relative;isolation:isolate}
+.ap-aura{position:absolute;inset:-40px -10% 0;z-index:-1;pointer-events:none;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 55% 55% at 50% 45%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 55% 55% at 50% 45%,#000 35%,transparent 100%)}
+.ap-aura i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35}
+.ap-aura i:nth-child(1){width:380px;height:380px;left:6%;top:40px;background:#8FC2FF;animation:drift1 16s ease-in-out infinite}
+.ap-aura i:nth-child(2){width:320px;height:320px;right:8%;top:10px;background:#FFD28A;animation:drift2 19s ease-in-out infinite}
+.ap-aura i:nth-child(3){width:300px;height:300px;left:40%;top:260px;background:#9FE6CB;animation:drift1 22s ease-in-out -6s infinite reverse}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,50px)}}
+.ap-logo{animation:float 6s ease-in-out 1.2s infinite}
+.ap-sub{background-size:220% 100%;animation:sheen 7s ease-in-out infinite alternate;background-image:linear-gradient(90deg,#0071e3,#2BC48F,#F5A623,#0071e3)}
+@keyframes sheen{from{background-position:0% 50%}to{background-position:100% 50%}}
+/* Zahlen */
+.ap-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-bottom:88px}
+.ap-fact{text-align:center;padding:8px 6px}
+.ap-fact b{display:block;font-size:clamp(40px,5vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px;color:var(--ap-text);font-variant-numeric:tabular-nums}
+.ap-fact span{font-size:15px;color:var(--ap-text2)}
+.ap-grid-2{grid-template-columns:repeat(2,1fr)}
+.ap-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.ap-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.08)}
+/* Technik zum Anfassen */
+.ap-intro{text-align:center;font-size:19px;color:var(--ap-text2);max-width:560px;margin:-28px auto 40px}
+.ap-make{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ap-mk{position:relative;overflow:hidden;background:var(--ap-gray);border-radius:24px;padding:32px 28px 34px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ap-mk:hover{transform:translateY(-4px)}
+.ap-mk h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0 0 8px}
+.ap-mk p{font-size:16px;line-height:1.5;color:var(--ap-text2);margin:0;position:relative;z-index:1}
+.ap-mk .ap-ic{position:relative;z-index:1}
+.mk-fx{position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;pointer-events:none;opacity:.5}
+.mk-1 .mk-fx{background:repeating-linear-gradient(0deg,rgba(29,158,117,.16) 0 6px,transparent 6px 12px);border-radius:50%;animation:layers 3s linear infinite}
+@keyframes layers{from{background-position:0 0}to{background-position:0 24px}}
+.mk-2 .mk-fx{border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.45),rgba(245,166,35,0) 60%);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.8);opacity:.35}50%{transform:scale(1.1);opacity:.7}}
+.mk-3 .mk-fx{border-radius:50%;background:radial-gradient(circle,rgba(0,113,227,.35),rgba(0,113,227,0) 62%);animation:glowb 3.2s ease-in-out infinite}
+@keyframes glowb{0%,100%{opacity:.25}50%{opacity:.75}}
+.ap-mk:hover .ap-ic svg{animation:wig .6s ease}
+@keyframes wig{0%,100%{transform:rotate(0)}30%{transform:rotate(-12deg)}65%{transform:rotate(8deg)}}
+/* Kontakt-Glanz */
+.ap-dark{position:relative;overflow:hidden;isolation:isolate}
+.ap-glow{position:absolute;z-index:-1;width:520px;height:520px;left:50%;top:-260px;margin-left:-260px;border-radius:50%;background:radial-gradient(circle,rgba(0,113,227,.45),rgba(0,113,227,0) 65%);animation:drift1 12s ease-in-out infinite}
+@media(max-width:860px){
+ .ap-facts{grid-template-columns:repeat(2,1fr);row-gap:30px;padding-bottom:64px}
+ .ap-grid-2,.ap-make{grid-template-columns:1fr;gap:14px}
+ .ap-intro{font-size:17px;margin:-16px auto 28px}
+ .ap-aura i{filter:blur(46px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .js [data-r]{opacity:1;transform:none;transition:none}
+ .ap-aura i,.ap-logo,.ap-sub,.mk-fx,.ap-glow{animation:none}
+}
