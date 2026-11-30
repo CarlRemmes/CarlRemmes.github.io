@@ -828,3 +828,16 @@ html.dlg-open{overflow:hidden}
 @keyframes lzSpark{from{transform:scale(.75);opacity:.8}to{transform:scale(1.25);opacity:1}}
 @media(max-width:860px){.lz{right:116px;height:92px}@keyframes lzMove{from{transform:translateX(0)}to{transform:translateX(88px)}}}
 @media(prefers-reduced-motion:reduce){.lz,.lz-spark{animation:none}}
+
+/* Startbereich füllt den Bildschirm */
+.ap-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;min-height:min(calc(100vh - 81px),860px);min-height:min(calc(100svh - 81px),860px);padding-top:56px;padding-bottom:110px}
+section.ap-hero.wrap{margin-top:0}
+.ap-hero>*{width:100%}
+.ap-hero .ap-icon{width:auto}
+.ap-scroll{position:absolute;left:50%;bottom:26px;width:44px;height:44px;margin-left:-22px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ap-text2);transition:opacity .35s,color .2s;animation:cue 2.4s ease-in-out 2s infinite;-webkit-tap-highlight-color:transparent}
+.ap-scroll svg{width:26px;height:26px}
+.ap-scroll:hover{color:var(--ap-text)}
+.scrolled .ap-scroll{opacity:0;pointer-events:none}
+@keyframes cue{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(7px)}}
+@media(max-width:860px){.ap-hero{min-height:calc(100vh - 81px);min-height:calc(100svh - 81px);padding-top:24px;padding-bottom:96px}}
+@media(prefers-reduced-motion:reduce){.ap-scroll{animation:none}}
