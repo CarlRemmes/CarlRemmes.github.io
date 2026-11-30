@@ -686,3 +686,5 @@ h1,h2,h3{font-family:inherit}
 .apd-list b{font-weight:600;color:var(--ap-text)}
 .apd-list span{color:var(--ap-text2)}
 @media(max-width:860px){.ap-open{min-height:0}}
+
+.ap-dark .ap-fine{font-size:13px;color:#86868b;margin:22px 0 0}
