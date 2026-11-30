@@ -854,3 +854,40 @@ section.ap-hero.wrap{margin-top:0}
 .ap-card h3,.ap-card .ap-eyebrow,.ap-card .ap-ic{position:relative;z-index:1}
 .ap-plus{z-index:2}
 @media(max-width:860px){.bento .ap-card:not(:first-child) .bn-art{width:160px;height:160px}}
+/* Löten: Lötkolben-Animation */
+.sold{position:absolute;right:22px;top:12px;width:160px;height:100px;pointer-events:none;overflow:visible}
+.sold *{transform-box:fill-box;transform-origin:center}
+.sd-iron{transform-box:view-box;transform-origin:0 0;animation:sdIron 4s ease-in-out infinite}
+.sd-joint{animation:sdJoint 4s ease-out infinite}
+.sd-hot{animation:sdHot 4s ease-out infinite}
+.sd-smoke path{opacity:0;animation:sdSmoke 4s ease-out infinite}
+.sd-smoke .s2{animation-delay:.25s}
+.sd-led{animation:sdLed 4s ease-in-out infinite}
+.sd-led-glow{opacity:0;animation:sdGlow 4s ease-in-out infinite}
+@keyframes sdIron{0%,100%{transform:translate(-12px,-16px)}15%,45%{transform:translate(0,0)}58%{transform:translate(-12px,-16px)}}
+@keyframes sdJoint{0%,14%{transform:scale(0);opacity:1}24%,88%{transform:scale(1);opacity:1}97%,100%{transform:scale(1);opacity:0}}
+@keyframes sdHot{0%,14%{opacity:0}20%,42%{opacity:1}56%,100%{opacity:0}}
+@keyframes sdSmoke{0%,18%{opacity:0;transform:translateY(4px)}28%{opacity:.7}52%,100%{opacity:0;transform:translateY(-22px)}}
+@keyframes sdLed{0%,58%{fill:#cfe3fb}64%,88%{fill:#5AA9FF}95%,100%{fill:#cfe3fb}}
+@keyframes sdGlow{0%,58%{opacity:0}64%,88%{opacity:1}95%,100%{opacity:0}}
+@media(max-width:860px){.sold{width:140px;height:88px;right:16px}}
+@media(prefers-reduced-motion:reduce){.sd-iron,.sd-joint,.sd-hot,.sd-smoke path,.sd-led,.sd-led-glow{animation:none}.sd-led-glow{opacity:1}.sd-led{fill:#5AA9FF}}
+/* FAQ */
+.faq-lead{font-size:18px;margin:-8px 0 8px}
+.faq details{background:none;border-radius:0;margin:0;border-bottom:1px solid #e5e5ea}
+.faq h2+details{border-top:1px solid #e5e5ea}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 2px;font-size:17px;font-weight:600;color:var(--ap-text,#1d1d1f);-webkit-tap-highlight-color:transparent}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid #86868b;border-bottom:2px solid #86868b;transform:rotate(45deg) translateY(-3px);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.faq details[open] summary::after{transform:rotate(225deg) translateY(-1px)}
+.faq summary:hover{color:var(--ap-blue,#0071e3)}
+.faq summary:focus-visible{outline:3px solid rgba(0,113,227,.45);outline-offset:2px;border-radius:6px}
+.faq details p{margin:0;padding:0 28px 18px 2px;line-height:1.6}
+.faq summary{border-radius:0}
+@media(prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
+/* Easter Eggs */
+.mk-media.live{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.egg-cf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+.egg-toast{position:fixed;left:50%;bottom:28px;z-index:61;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:rgba(29,29,31,.92);color:#fff;font-size:15px;font-weight:500;padding:12px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:opacity .3s,transform .3s cubic-bezier(.2,.7,.2,1);white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+.egg-toast.on{opacity:1;transform:translate(-50%,0)}
+.ft-simple span:first-child{-webkit-user-select:none;user-select:none}
