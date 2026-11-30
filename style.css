@@ -664,3 +664,14 @@ h1,h2,h3{font-family:inherit}
 .apd h2:focus{outline:none}
 @media(max-width:860px){.apd{padding:36px 24px 30px;border-radius:24px}.ap-open{padding-bottom:72px}}
 @media(prefers-reduced-motion:reduce){.apd[open]{animation:none}.ap-plus{transition:none}}
+
+/* Referenzen – ohne Details */
+.ap-refs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:760px;margin:0 auto}
+.ap-ref{display:flex;flex-direction:column;background:var(--ap-gray);border-radius:24px;padding:30px 30px 28px}
+.ap-ref b{font-size:19px;letter-spacing:-.01em;margin-bottom:4px}
+.ap-ref span:last-child{font-size:15px;color:var(--ap-text2);line-height:1.45}
+.ap-refnote{text-align:center;font-size:17px;color:var(--ap-text2);margin:26px 0 0}
+.ap-refnote a{display:inline-flex;align-items:center;gap:2px;color:var(--ap-blue);text-decoration:none}
+.ap-refnote a:hover{text-decoration:underline}
+.ap-refnote svg{width:18px;height:18px}
+@media(max-width:860px){.ap-refs{grid-template-columns:1fr;gap:14px}}
