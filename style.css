@@ -809,3 +809,22 @@ html.dlg-open{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.mk-art i{animation:none;opacity:1}.mk-art .nz{animation:none}}
 .ap-list .ap-go{transition:transform .2s}
+
+/* Jugendarbeit: sachlicher */
+.ey-green{color:#13805E!important}.c-t-green{color:#13805E}
+.apd-offer{margin:0 0 6px}
+.apd-offer li{padding:12px 0;border-bottom:1px solid #e5e5ea;gap:14px}
+.apd-offer li:last-child{border-bottom:0}
+.apd-offer svg{width:24px;height:24px;color:#13805E;margin-top:1px}
+.apd-offer span{color:var(--ap-text2);font-size:16px;line-height:1.45}
+.apd-offer b{display:block;color:var(--ap-text);font-size:16.5px;margin-bottom:1px}
+@media(max-width:520px){.apd-facts li{flex-direction:column;gap:2px}.apd-facts span{text-align:left}}
+.apd-facts+.apd-foot{border-top:0;padding-top:6px}
+/* Laser wie im Teaser */
+.lz{position:absolute;right:150px;top:0;width:4px;height:92px;pointer-events:none;z-index:0;animation:lzMove 2.6s ease-in-out infinite alternate}
+.lz-beam{position:absolute;inset:0;border-radius:2px;background:linear-gradient(180deg,rgba(255,59,48,0),rgba(255,59,48,.85) 70%,#fff);box-shadow:0 0 14px rgba(255,59,48,.6)}
+.lz-spark{position:absolute;left:-14px;bottom:-16px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,#fff 0,#FFD28A 35%,rgba(245,166,35,0) 70%);animation:lzSpark .14s linear infinite alternate}
+@keyframes lzMove{from{transform:translateX(0)}to{transform:translateX(110px)}}
+@keyframes lzSpark{from{transform:scale(.75);opacity:.8}to{transform:scale(1.25);opacity:1}}
+@media(max-width:860px){.lz{right:116px;height:92px}@keyframes lzMove{from{transform:translateX(0)}to{transform:translateX(88px)}}}
+@media(prefers-reduced-motion:reduce){.lz,.lz-spark{animation:none}}
