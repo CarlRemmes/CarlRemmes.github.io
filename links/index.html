@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Links · Carl Remmes</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--t:#1d1d1f;--t2:#6e6e73;--blue:#0071e3}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--t);-webkit-font-smoothing:antialiased}
+.logo{position:relative;display:block;width:64px;height:64px;border-radius:17px;background:linear-gradient(150deg,#3D97FF 0%,#0071e3 52%,#005ACA 100%);box-shadow:0 12px 26px rgba(0,80,170,.25)}
+.logo i{position:absolute;border-radius:50%}
+.logo i:nth-child(1){left:14%;top:25%;width:37%;height:37%;background:#fff}
+.logo i:nth-child(2){left:38%;top:14%;width:27%;height:27%;background:#F5A623}
+.logo i:nth-child(3){left:52%;top:40%;width:27%;height:27%;background:#2BC48F}
+/* Sperrbildschirm */
+#lock{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#lock h1{font-size:32px;letter-spacing:-.02em;margin:22px 0 6px}
+#lock p{color:var(--t2);margin:0 0 26px;font-size:16px}
+#lock form{display:flex;gap:10px;width:min(360px,100%)}
+#lock input[type=password]{flex:1;min-width:0;font:inherit;font-size:17px;padding:13px 16px;border-radius:14px;border:1px solid #d2d2d7;background:#fff;outline:none}
+#lock input[type=password]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,113,227,.15)}
+.btn{font:inherit;font-size:16px;font-weight:500;border:0;border-radius:980px;padding:12px 20px;background:var(--blue);color:#fff;cursor:pointer}
+.btn.ghost{background:#e8e8ed;color:var(--t)}
+.btn.small{font-size:14px;padding:8px 14px}
+#lock label{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--t2)}
+#err{color:#d70015;font-size:14px;min-height:20px;margin-top:10px}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* Inhalt */
+#app{display:none;max-width:980px;margin:0 auto;padding:36px 20px 80px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+.top .logo{width:44px;height:44px;border-radius:12px}
+.top h1{font-size:26px;letter-spacing:-.02em;margin:0;flex:1}
+.grp{margin-bottom:34px}
+.grp h2{font-size:15px;font-weight:600;color:var(--t2);margin:0 0 12px 4px;text-transform:uppercase;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lk{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:14px 16px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s;min-height:68px}
+.lk:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.07)}
+.av{flex:none;width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:17px}
+.lk b{display:block;font-size:16px;font-weight:600;line-height:1.25}
+.lk small{display:block;font-size:12.5px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.del{display:none;position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;border:0;background:#ff3b30;color:#fff;font-size:16px;line-height:26px;cursor:pointer}
+.editing .del{display:block}
+.editing .lk{animation:wob .3s ease-in-out infinite alternate}
+@keyframes wob{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+#add{display:none;background:#fff;border-radius:20px;padding:20px;margin-bottom:34px;gap:10px;flex-wrap:wrap}
+.editing #add{display:flex}
+#add input,#add select{font:inherit;font-size:15px;padding:10px 12px;border-radius:12px;border:1px solid #d2d2d7;flex:1 1 180px;min-width:0}
+.note{font-size:13px;color:var(--t2);text-align:center;margin-top:40px;line-height:1.5}
+.note button{font:inherit;color:var(--blue);background:none;border:0;cursor:pointer;padding:0}
+@media(prefers-reduced-motion:reduce){.editing .lk,.shake{animation:none}}
+</style>
+</head>
+<body>
+<div id="lock">
+  <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+  <h1>Meine Links</h1>
+  <p>Bitte Passwort eingeben.</p>
+  <form id="f" autocomplete="off">
+    <input id="pw" type="password" placeholder="Passwort" aria-label="Passwort" autofocus>
+    <button class="btn" type="submit">Öffnen</button>
+  </form>
+  <label><input id="keep" type="checkbox"> Auf diesem Gerät merken</label>
+  <div id="err" role="alert"></div>
+</div>
+<div id="app">
+  <div class="top">
+    <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+    <h1>Meine Links</h1>
+    <button class="btn ghost small" id="edit" type="button">Bearbeiten</button>
+    <button class="btn ghost small" id="lockbtn" type="button">Sperren</button>
+  </div>
+  <form id="add">
+    <input id="at" placeholder="Name" required>
+    <input id="au" placeholder="https://…" required>
+    <select id="ag"></select>
+    <input id="agn" placeholder="oder neue Gruppe">
+    <button class="btn" type="submit">Hinzufügen</button>
+  </form>
+  <div id="list"></div>
+  <p class="note">Änderungen werden nur auf diesem Gerät gespeichert (verschlüsselt).<br>
+  <button id="reset" type="button">Auf Standard-Links zurücksetzen</button></p>
+</div>
+<script>
+const BLOB={"s": "QUlioWzc4j8sVMinPbM7fw==", "i": "c4tpBUI9wgrPItDK", "c": "O6IK+ZKFAV5TIGY3mfuBRa5gkvbmpm/unGBCMw4m5ty3c6CTbD42EMaQ1QBj5Ba/u19Mxg5HBInAgcefcpnZkCxaxsxhSPqN/dMw+KoAiRZcGr/UGDEABzmWJVBT8knTYjeaItWs2e8fwwhA88a4jAwu+p7fEHbbGwLfBUxAwjomXlJV4iHVI0YGyr5Ix6/pulu6bA8VDZvhxdAqK+ZaiSHMe6QqrP5UQBfATGuPbR+KvqLCyPhfaM+q/pfOcqA0MdWny3s/W24Z8ilj1uzVs8S7BPl9vEzSr/kiW/fbmDnodeefC032mDillZ+RSpNv4gcoPlcJnjmlJk3uU6PY7hpgE/Xsr3MZHkJyaII5k0bmRbvqx6F/01jTGcoNcZ1wcQHOQIT1zeaNgLUeJyXBBJaS0iHAscCGmRU7PMViQcegnp/oRjAoANlBRC1bW5YM9edcQMefq3FkH1G99AZGb9zuT/pgOj38EObJEVsn3UBXKCFUhzta4kCEP0pYFkI7/ZJrhu0Xm5cQZT0NDUMasLigXFCr7vsBC4EMI5WOhW8D3mddrUgh3S2u75Ncx7mOPCsTEZbNkPoDpuwWH1prM3tVGTQxUQ8AscrScWhhmAIGswSqjKj5pjUJi7EuHiwjOICoY/S8poroYZnjSSA8B7FNwAPcs/rLVhHkMIM12BBCTxepzxy0QQl2XFMHt+qua9VDTNCTP9/XRSBGP+YkIQatVZfJ7K+JX+eb7dQ02ye2dsy/uKQ8jQPh5jYrS0gY9etblK0dyYGwtieF+4lyflS7Ot2YRGvmwrABhqrXS8SYNO7aCPbQ6THCCIUg5Rm2BOz2qMWFCw4Vs2HCUi27q8ft0YPaVOx9tSRBYPuVjHVRMDaEpXfDH9v87tB49eq3ajkVLMTmTDl0baKRhdDQGonIlCahWH14GsDMt2bSjJpfrfiqmK4a8FKpKbBs1Lh/J5Ar0l89/AODBxANLHrFzg2dORABvgCYXmvcLaG3HkFpmdWkZSUl/uduTHBLqdg605/bdPgfc8Kd/8M2YIbtopjLQz6aTXqGtSVcS0/Kg4+kyW6wejkzm4CC/jjOoWMwAv8CXSGC8JUcAMbbcn7afQ0QrVxMMsd+QjkQ/4PVr0iGx9JbyLo7", "n": 200000};
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const tob64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+const COLORS=['#0071e3','#D4537E','#1D9E75','#F5A623','#5E5CE6','#30B0C7'];
+let KEY=null,DATA=null,LKEY='cr-links-v1';
+async function derive(pw,salt,n){const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:n,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function openWith(pw){
+ const key=await derive(pw,b64(BLOB.s),BLOB.n);
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(BLOB.i)},key,b64(BLOB.c));
+ KEY=key;DATA=JSON.parse(dec.decode(plain));
+ try{const loc=localStorage.getItem(LKEY);if(loc){const o=JSON.parse(loc);
+  const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.i)},KEY,b64(o.c));DATA=JSON.parse(dec.decode(p))}}catch(e){}
+}
+async function save(){try{const iv=crypto.getRandomValues(new Uint8Array(12));
+ const c=await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,enc.encode(JSON.stringify(DATA)));
+ localStorage.setItem(LKEY,JSON.stringify({i:tob64(iv),c:tob64(c)}))}catch(e){}}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}}
+function render(){
+ const L=document.getElementById('list');L.innerHTML='';const sel=document.getElementById('ag');sel.innerHTML='';
+ DATA.forEach((g,gi)=>{
+  const o=document.createElement('option');o.value=gi;o.textContent=g.g;sel.appendChild(o);
+  const s=document.createElement('section');s.className='grp';const h=document.createElement('h2');h.textContent=g.g;s.appendChild(h);
+  const grid=document.createElement('div');grid.className='grid';
+  g.items.forEach((it,ii)=>{
+   const a=document.createElement('a');a.className='lk';a.href=it.u;a.target='_blank';a.rel='noopener noreferrer';
+   const av=document.createElement('span');av.className='av';av.style.background=COLORS[(gi*3+ii)%COLORS.length];av.textContent=(it.t||'?').trim()[0].toUpperCase();
+   const tx=document.createElement('span');const b=document.createElement('b');b.textContent=it.t;const sm=document.createElement('small');sm.textContent=host(it.u);tx.append(b,sm);
+   const del=document.createElement('button');del.className='del';del.type='button';del.textContent='×';del.setAttribute('aria-label',it.t+' entfernen');
+   del.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();g.items.splice(ii,1);if(!g.items.length)DATA.splice(gi,1);save();render()});
+   a.addEventListener('click',e=>{if(document.body.classList.contains('editing'))e.preventDefault()});
+   a.append(av,tx,del);grid.appendChild(a)});
+  s.appendChild(grid);L.appendChild(s)});
+}
+function show(){document.getElementById('lock').style.display='none';document.getElementById('app').style.display='block';render()}
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const pw=document.getElementById('pw').value;
+ try{await openWith(pw);if(document.getElementById('keep').checked){try{localStorage.setItem('cr-links-pw',pw)}catch(e){}}
+  try{sessionStorage.setItem('cr-links-pw',pw)}catch(e){}show()}
+ catch(err){const f=document.getElementById('f');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');document.getElementById('err').textContent='Falsches Passwort.'}});
+document.getElementById('lockbtn').addEventListener('click',()=>{try{localStorage.removeItem('cr-links-pw');sessionStorage.removeItem('cr-links-pw')}catch(e){}location.reload()});
+document.getElementById('edit').addEventListener('click',e=>{const on=document.body.classList.toggle('editing');e.target.textContent=on?'Fertig':'Bearbeiten'});
+document.getElementById('add').addEventListener('submit',e=>{e.preventDefault();
+ let t=document.getElementById('at').value.trim(),u=document.getElementById('au').value.trim(),gn=document.getElementById('agn').value.trim();
+ if(!t||!u)return;if(!/^https?:\/\//i.test(u))u='https://'+u;
+ let g;if(gn){g={g:gn,items:[]};DATA.push(g)}else{g=DATA[+document.getElementById('ag').value]||(DATA[0]=DATA[0]||{g:'Links',items:[]})}
+ g.items.push({t,u});save();render();e.target.reset()});
+document.getElementById('reset').addEventListener('click',async()=>{if(!confirm('Eigene Änderungen auf diesem Gerät verwerfen?'))return;
+ try{localStorage.removeItem(LKEY)}catch(e){}const pw=sessionStorage.getItem('cr-links-pw')||localStorage.getItem('cr-links-pw');if(pw){await openWith(pw);render()}else location.reload()});
+(async()=>{let pw=null;try{pw=sessionStorage.getItem('cr-links-pw')||localStorage.getItem('cr-links-pw')}catch(e){}
+ if(pw){try{await openWith(pw);show()}catch(e){}}})();
+</script>
+</body>
+</html>
