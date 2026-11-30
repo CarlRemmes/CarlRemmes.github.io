@@ -21,7 +21,7 @@
 <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=87bb8cd8">
+<link rel="stylesheet" href="style.css?v=08694020">
 <script type="application/ld+json">
 [{"@context":"https://schema.org","@type":"WebSite","name":"Carl Remmes","alternateName":"carlremmes.com","url":"https://carlremmes.com/"},
 {"@context":"https://schema.org","@type":"Person","name":"Carl Remmes","url":"https://carlremmes.com/","email":"mailto:business@carlremmes.com","description":"Lehramtsstudent in Münster aus Rheine, gestaltet Workshops rund um Bildung, Technik und Vielfalt und engagiert sich ehrenamtlich.","knowsAbout":["Bildung","Kinder- und Jugendarbeit","Technik","Informatik","Vielfalt und Diversität","Amateurfunk"]}]
@@ -165,7 +165,7 @@ document.documentElement.classList.add('js');
     <p class="apd-exp" id="tp-2" hidden>Grundlagen spielerisch entdecken: wie Computer „denken“ und wie Programme entstehen.</p>
     <p class="apd-exp" id="tp-3" hidden>Über Unterschiede ins Gespräch kommen – mit Respekt und Offenheit.</p>
   </div>
-  <p class="apd-note">Anfragen gern per <a href="mailto:business@carlremmes.com?subject=Workshop-Anfrage">E-Mail</a>.</p>
+  <div class="apd-foot"><a class="ap-btn apd-cta" href="#kontakt" data-goto>Kontakt aufnehmen</a></div>
 </dialog>
 
 <dialog id="d-jugend" class="apd" aria-labelledby="d-jugend-t">
@@ -192,28 +192,65 @@ document.documentElement.classList.add('js');
       <button type="button" class="apd-chip" aria-expanded="false" aria-controls="ja-3">3 · Rechtliches<span aria-hidden="true">+</span></button>
       <button type="button" class="apd-chip" aria-expanded="false" aria-controls="ja-4">4 · Start<span aria-hidden="true">+</span></button>
     </div>
-    <p class="apd-exp" id="ja-1" hidden>Eine kurze E-Mail mit dem Anliegen genügt – die Adresse steht unten im Kontakt.</p>
+    <p class="apd-exp" id="ja-1" hidden>Eine kurze E-Mail mit dem Anliegen genügt.</p>
     <p class="apd-exp" id="ja-2" hidden>Ein erstes Gespräch, um Ziele und Rahmen zu klären.</p>
     <p class="apd-exp" id="ja-3" hidden>Erweitertes Führungszeugnis und Referenzen auf Anfrage. Bei Minderjährigen gehört die Absprache mit den Eltern dazu, bei Patenschaften regelt der Träger des Programms den Rahmen.</p>
     <p class="apd-exp" id="ja-4" hidden>Danach geht es los – in der Schule, in der Nachhilfe oder im Programm.</p>
   </div>
+  <div class="apd-foot"><a class="ap-btn apd-cta" href="#kontakt" data-goto>Kontakt aufnehmen</a></div>
 </dialog>
 <script>
 (function(){
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement;
+  function lock(){root.classList.toggle('dlg-open',!!document.querySelector('dialog[open]:not(.closing)'))}
+  function open(d){if(d.open)return;d.classList.remove('closing');d.showModal();lock()}
+  function close(d,done){
+    if(!d.open||d.classList.contains('closing'))return;
+    function fin(){d.classList.remove('closing');d.close();lock();if(done)done()}
+    if(rm||!d.animate){fin();return}
+    d.classList.add('closing');lock();
+    var t=setTimeout(fin,400);
+    d.addEventListener('animationend',function h(e){if(e.target!==d)return;d.removeEventListener('animationend',h);clearTimeout(t);fin()});
+  }
+  window.crClose=close;window.crOpen=open;
+  [].forEach.call(document.querySelectorAll('dialog'),function(d){d.addEventListener('close',function(){d.classList.remove('closing');lock()})});
   [].forEach.call(document.querySelectorAll('[data-open]'),function(c){
     var d=document.getElementById(c.getAttribute('data-open'));if(!d||!d.showModal)return;
-    c.addEventListener('click',function(){if(!d.open)d.showModal()});
+    c.addEventListener('click',function(){open(d)});
   });
   [].forEach.call(document.querySelectorAll('.apd'),function(d){
-    d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.apd-x'))d.close()});
+    d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.apd-x'))close(d)});
+    d.addEventListener('cancel',function(e){e.preventDefault();close(d)});
   });
+  [].forEach.call(document.querySelectorAll('[data-goto]'),function(a){
+    a.addEventListener('click',function(e){
+      var d=a.closest('dialog'),k=document.getElementById('kontakt');if(!k)return;
+      e.preventDefault();
+      close(d,function(){
+        k.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});
+        var b=k.querySelector('.ap-btn');if(b)b.focus({preventScroll:true});
+      });
+    });
+  });
+  function height(box,change){
+    if(rm||!box.animate){change();return}
+    var h0=box.offsetHeight;change();var h1=box.offsetHeight;if(h0===h1)return;
+    box.style.overflow='hidden';
+    var an=box.animate([{height:h0+'px'},{height:h1+'px'}],{duration:300,easing:'cubic-bezier(.2,.7,.2,1)'});
+    an.onfinish=an.oncancel=function(){box.style.overflow=''};
+    return an;
+  }
   [].forEach.call(document.querySelectorAll('.apd-chip'),function(c){
     c.addEventListener('click',function(e){
       e.stopPropagation();
-      var on=c.getAttribute('aria-expanded')!=='true',box=c.closest('.apd-topics');
-      [].forEach.call(box.querySelectorAll('.apd-chip'),function(x){x.setAttribute('aria-expanded','false')});
-      [].forEach.call(box.querySelectorAll('.apd-exp'),function(x){x.hidden=true});
-      if(on){c.setAttribute('aria-expanded','true');document.getElementById(c.getAttribute('aria-controls')).hidden=false}
+      var on=c.getAttribute('aria-expanded')!=='true',box=c.closest('.apd-topics'),x=document.getElementById(c.getAttribute('aria-controls'));
+      var an=height(box,function(){
+        [].forEach.call(box.querySelectorAll('.apd-chip'),function(y){y.setAttribute('aria-expanded','false')});
+        [].forEach.call(box.querySelectorAll('.apd-exp'),function(y){y.hidden=true});
+        if(on){c.setAttribute('aria-expanded','true');x.hidden=false}
+      });
+      function show(){if(on&&x.scrollIntoView)x.scrollIntoView({block:'nearest',behavior:rm?'auto':'smooth'})}
+      if(an)an.addEventListener('finish',show);else show();
     });
   });
 })();
@@ -238,10 +275,12 @@ document.documentElement.classList.add('js');
     a.classList.remove('say');void a.offsetWidth;a.classList.add('say');
     clearTimeout(t);t=setTimeout(function(){a.classList.remove('say')},2200);
     clearTimeout(o);
-    if(d&&d.showModal&&!d.open)o=setTimeout(function(){d.showModal()},650);
+    if(d&&d.showModal&&!d.open)o=setTimeout(function(){window.crOpen?crOpen(d):d.showModal()},650);
   });
   if(!d)return;
-  d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.cv-close'))d.close()});
+  function cl(){window.crClose?crClose(d):d.close()}
+  d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.cv-close'))cl()});
+  d.addEventListener('cancel',function(e){e.preventDefault();cl()});
 })();
 </script>
 <script>
@@ -254,7 +293,7 @@ document.documentElement.classList.add('js');
     function f(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/dur,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e);if(p<1)requestAnimationFrame(f)}
     el.textContent=from;requestAnimationFrame(f);
   }
-  function show(el){el.classList.add('in');var n=el.querySelectorAll('.ap-num');for(var i=0;i<n.length;i++)count(n[i])}
+  function show(el){el.classList.add('in');var dn=function(){el.classList.add('done')},tm=setTimeout(dn,1600);el.addEventListener('transitionend',function h(e){if(e.target!==el||e.propertyName!=='transform')return;el.removeEventListener('transitionend',h);clearTimeout(tm);dn()});var n=el.querySelectorAll('.ap-num');for(var i=0;i<n.length;i++)count(n[i])}
   if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
   els.forEach(function(e){io.observe(e)});

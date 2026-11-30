@@ -717,3 +717,30 @@ h1,h2,h3{font-family:inherit}
  .ap-weg .ap-fact{padding:18px 0}
  .ap-weg .ap-fact+.ap-fact{border-left:0;border-top:1px solid #e5e5ea}
 }
+
+/* UX-Feinschliff: weiche Übergänge, ruhige Bedienung */
+html{scrollbar-gutter:stable}
+html.dlg-open{overflow:hidden}
+.apd,.cvcard{overscroll-behavior:contain}
+@keyframes dlgOut{to{opacity:0;transform:translateY(14px) scale(.98)}}
+@keyframes bdIn{from{opacity:0}}
+@keyframes bdOut{to{opacity:0}}
+.apd[open]::backdrop,.cvcard[open]::backdrop{animation:bdIn .35s ease}
+.apd.closing,.cvcard.closing{animation:dlgOut .24s cubic-bezier(.4,0,1,1) forwards}
+.apd.closing::backdrop,.cvcard.closing::backdrop{animation:bdOut .24s ease forwards}
+/* nach dem Einblenden reagiert Hover sofort und ohne Verzögerung */
+.js [data-r].done{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,background-color .2s;transition-delay:0s}
+.ap-open:active{transform:scale(.985)}
+.ap-open,.apd-chip,.ap-icon,.ap-btn,.ap-plus,.apd-x,.ap-tiles a{-webkit-tap-highlight-color:transparent}
+@media(hover:none){
+ .ap-card:hover{transform:none;box-shadow:none}
+ .ap-open:hover .ap-plus{transform:none;background:#1d1d1f}
+ .ap-open:active{transform:scale(.98)}
+}
+/* Kontakt-Link in den Fenstern */
+.apd-foot{margin-top:28px;padding-top:24px;border-top:1px solid #e5e5ea}
+.apd-cta{margin:0}
+@media(prefers-reduced-motion:reduce){
+ .apd[open]::backdrop,.cvcard[open]::backdrop,.apd.closing,.cvcard.closing,.apd.closing::backdrop,.cvcard.closing::backdrop{animation:none}
+ .ap-open:active{transform:none}
+}
