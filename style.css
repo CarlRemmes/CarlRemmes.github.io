@@ -442,3 +442,8 @@ html.dr-open{overflow:hidden}
  .msec{padding-top:28px}
  .ft{margin-top:56px}
 }
+/* Memoji im Bogen */
+.hero-mj{position:absolute;left:50%;bottom:0;width:86%;height:auto;transform:translateX(-50%);transform-origin:50% 100%;pointer-events:auto;cursor:pointer;z-index:2;-webkit-user-select:none;user-select:none}
+.arch.say .hero-mj{animation:mjnod .8s ease}
+@keyframes mjnod{0%,100%{transform:translateX(-50%) rotate(0)}30%{transform:translateX(-50%) rotate(-4deg)}65%{transform:translateX(-50%) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.arch.say .hero-mj{animation:none}}
