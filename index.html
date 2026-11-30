@@ -21,7 +21,7 @@
 <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=f848b0f8">
+<link rel="stylesheet" href="style.css?v=e0d00254">
 <script type="application/ld+json">
 [{"@context":"https://schema.org","@type":"WebSite","name":"Carl Remmes","alternateName":"carlremmes.com","url":"https://carlremmes.com/"},
 {"@context":"https://schema.org","@type":"Person","name":"Carl Remmes","url":"https://carlremmes.com/","email":"mailto:business@carlremmes.com","description":"Lehramtsstudent in Münster aus Rheine, gestaltet Workshops rund um Bildung, Technik und Vielfalt und engagiert sich ehrenamtlich.","knowsAbout":["Bildung","Kinder- und Jugendarbeit","Technik","Informatik","Vielfalt und Diversität","Amateurfunk"]}]
@@ -147,7 +147,16 @@ document.documentElement.classList.add('js');
   <h2 id="d-workshops-t">Workshops für Kinder und Jugendliche</h2>
   <p>Als freiberuflicher, externer Anbieter komme ich an Schulen und in Einrichtungen.</p>
   <h3 class="apd-h">Themen</h3>
-  <ul class="apd-chips"><li>Technik und Making</li><li>Informatik</li><li>Vielfalt und Diversität</li></ul>
+  <div class="apd-topics">
+    <div class="apd-chips" role="group" aria-label="Themen">
+      <button type="button" class="apd-chip" aria-expanded="false" aria-controls="tp-1">Technik und Making<span aria-hidden="true">+</span></button>
+      <button type="button" class="apd-chip" aria-expanded="false" aria-controls="tp-2">Informatik<span aria-hidden="true">+</span></button>
+      <button type="button" class="apd-chip" aria-expanded="false" aria-controls="tp-3">Vielfalt und Diversität<span aria-hidden="true">+</span></button>
+    </div>
+    <p class="apd-exp" id="tp-1" hidden>Eigene Ideen praktisch umsetzen – vom ersten Entwurf bis zum fertigen Gegenstand.</p>
+    <p class="apd-exp" id="tp-2" hidden>Grundlagen spielerisch entdecken: wie Computer „denken“ und wie Programme entstehen.</p>
+    <p class="apd-exp" id="tp-3" hidden>Über Unterschiede ins Gespräch kommen – mit Respekt und Offenheit.</p>
+  </div>
   <p class="apd-note">Anfragen gern per <a href="mailto:business@carlremmes.com?subject=Workshop-Anfrage">E-Mail</a>.</p>
 </dialog>
 
@@ -156,12 +165,30 @@ document.documentElement.classList.add('js');
   <span class="apd-eye c-t-amber">Jugendarbeit</span>
   <h2 id="d-jugend-t">Mit Kindern und Jugendlichen</h2>
   <p>Mir sind Vielfalt, Respekt und ein gutes Miteinander wichtig.</p>
-  <h3 class="apd-h">Wo ich mich einbringe</h3>
-  <ul class="apd-list">
-    <li><svg class="i" aria-hidden="true"xmlns="http://www.w3.org/2000/svg"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg><span><b>In der Schule</b> – während meiner Freiwilligendienste</span></li>
-    <li><svg class="i" aria-hidden="true"xmlns="http://www.w3.org/2000/svg"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg><span><b>In der Nachhilfe</b> – Deutsch für die Klassen 4 bis 7</span></li>
-    <li><svg class="i" aria-hidden="true"xmlns="http://www.w3.org/2000/svg"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg><span><b>Als Pate</b> – gern über offizielle Programme</span></li>
-  </ul>
+  <h3 class="apd-h">Was möglich ist</h3>
+  <div class="apd-topics">
+    <div class="apd-chips" role="group" aria-label="Was möglich ist">
+      <button type="button" class="apd-chip" aria-expanded="false" aria-controls="jm-1">In der Schule<span aria-hidden="true">+</span></button>
+      <button type="button" class="apd-chip" aria-expanded="false" aria-controls="jm-2">Nachhilfe<span aria-hidden="true">+</span></button>
+      <button type="button" class="apd-chip" aria-expanded="false" aria-controls="jm-3">Patenschaft<span aria-hidden="true">+</span></button>
+    </div>
+    <p class="apd-exp" id="jm-1" hidden>Erfahrungen aus meinen Freiwilligendiensten an Schulen in Rheine.</p>
+    <p class="apd-exp" id="jm-2" hidden>Deutsch für die Klassen 4 bis 7 – Lesen, Rechtschreibung und mehr.</p>
+    <p class="apd-exp" id="jm-3" hidden>Über offizielle Paten- und Mentoring-Programme.</p>
+  </div>
+  <h3 class="apd-h">Von Kontakt bis Rechtliches</h3>
+  <div class="apd-topics">
+    <div class="apd-chips" role="group" aria-label="Ablauf">
+      <button type="button" class="apd-chip" aria-expanded="false" aria-controls="ja-1">1 · Kontakt<span aria-hidden="true">+</span></button>
+      <button type="button" class="apd-chip" aria-expanded="false" aria-controls="ja-2">2 · Kennenlernen<span aria-hidden="true">+</span></button>
+      <button type="button" class="apd-chip" aria-expanded="false" aria-controls="ja-3">3 · Rechtliches<span aria-hidden="true">+</span></button>
+      <button type="button" class="apd-chip" aria-expanded="false" aria-controls="ja-4">4 · Start<span aria-hidden="true">+</span></button>
+    </div>
+    <p class="apd-exp" id="ja-1" hidden>Eine kurze E-Mail mit dem Anliegen genügt – die Adresse steht unten im Kontakt.</p>
+    <p class="apd-exp" id="ja-2" hidden>Ein erstes Gespräch, um Ziele und Rahmen zu klären.</p>
+    <p class="apd-exp" id="ja-3" hidden>Erweitertes Führungszeugnis auf Anfrage. Bei Minderjährigen gehört die Absprache mit den Eltern dazu, bei Patenschaften regelt der Träger des Programms den Rahmen.</p>
+    <p class="apd-exp" id="ja-4" hidden>Danach geht es los – in der Schule, in der Nachhilfe oder im Programm.</p>
+  </div>
 </dialog>
 <script>
 (function(){
@@ -171,6 +198,15 @@ document.documentElement.classList.add('js');
   });
   [].forEach.call(document.querySelectorAll('.apd'),function(d){
     d.addEventListener('click',function(e){if(e.target===d||e.target.closest('.apd-x'))d.close()});
+  });
+  [].forEach.call(document.querySelectorAll('.apd-chip'),function(c){
+    c.addEventListener('click',function(e){
+      e.stopPropagation();
+      var on=c.getAttribute('aria-expanded')!=='true',box=c.closest('.apd-topics');
+      [].forEach.call(box.querySelectorAll('.apd-chip'),function(x){x.setAttribute('aria-expanded','false')});
+      [].forEach.call(box.querySelectorAll('.apd-exp'),function(x){x.hidden=true});
+      if(on){c.setAttribute('aria-expanded','true');document.getElementById(c.getAttribute('aria-controls')).hidden=false}
+    });
   });
 })();
 </script>

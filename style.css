@@ -688,3 +688,16 @@ h1,h2,h3{font-family:inherit}
 @media(max-width:860px){.ap-open{min-height:0}}
 
 .ap-dark .ap-fine{font-size:13px;color:#86868b;margin:22px 0 0}
+
+/* Themen anklickbar mit kurzer Erklärung */
+.apd-topics{margin:0 0 22px}
+.apd-chips{display:flex;flex-wrap:wrap;gap:8px}
+.apd-chip{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:500;color:var(--ap-text);background:var(--ap-gray);border:0;border-radius:980px;padding:8px 14px 8px 16px;cursor:pointer;transition:background .2s,color .2s}
+.apd-chip span{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#d2d2d7;color:#fff;font-size:14px;line-height:1;transition:transform .25s,background .2s}
+.apd-chip:hover{background:#e8e8ed}
+.apd-chip[aria-expanded="true"]{background:#1d1d1f;color:#fff}
+.apd-chip[aria-expanded="true"] span{transform:rotate(45deg);background:var(--ap-blue)}
+.apd-chip:focus-visible{outline:3px solid rgba(0,113,227,.45);outline-offset:2px}
+.apd-exp{margin:14px 0 0!important;padding:14px 18px;background:var(--ap-gray);border-radius:16px;font-size:16px!important;color:var(--ap-text)!important;animation:expIn .3s ease}
+@keyframes expIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.apd-exp{animation:none}}
