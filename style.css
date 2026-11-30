@@ -434,3 +434,11 @@ html.dr-open{overflow:hidden}
 .cvcard h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:34px;letter-spacing:-.03em;line-height:1.1;margin:6px 0 24px;text-align:left}
 @media(prefers-reduced-motion:reduce){.cvcard[open]{animation:none}}
 .cvcard h2:focus{outline:none}
+/* dezenter Nachhilfe-Link + engere Abstände mobil */
+.kc p a.kc-link{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-decoration-thickness:1.5px;text-underline-offset:4px;transition:text-decoration-color .2s}
+.kc p a.kc-link:hover{text-decoration-color:#fff}
+@media(max-width:860px){
+ section.wrap{margin-top:48px}
+ .msec{padding-top:28px}
+ .ft{margin-top:56px}
+}
