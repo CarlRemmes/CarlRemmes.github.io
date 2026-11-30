@@ -464,3 +464,9 @@ html.dr-open{overflow:hidden}
 .hi{left:60%;top:30%}
 @media(max-width:860px){.hero-logo{width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50px;border-width:5px;top:56%}.hi{left:60%;top:26%}}
 @media(prefers-reduced-motion:reduce){.hero-logo{animation:none}}
+
+/* Hero: Memoji (HD) im hellen Bogen */
+.arch-bg{background:linear-gradient(180deg,#E6F0FC,#D3E5F9)}.arch-bg .c1{background:#F2F7FE}
+.hero-mj{position:absolute;left:50%;bottom:0;width:86%;height:auto;transform:translateX(-50%);transform-origin:50% 100%;pointer-events:auto;cursor:pointer;z-index:2;-webkit-user-select:none;user-select:none}
+.hi{left:64%;top:12%}
+@media(max-width:860px){.hi{left:62%;top:10%}}
