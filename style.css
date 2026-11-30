@@ -452,3 +452,8 @@ html.dr-open{overflow:hidden}
 .arch.say .hero-ill .wave{animation:wave 1.2s ease-in-out}
 @keyframes wave{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}45%{transform:rotate(5deg)}70%{transform:rotate(-5deg)}}
 @media(prefers-reduced-motion:reduce){.hero-ill .wave{animation:none}}
+/* 4. Karte: Kinder & Jugend, Raster 2×2 */
+.tilt{grid-template-columns:repeat(2,1fr);gap:22px 26px}
+.tc:nth-child(4){transform:rotate(.8deg) translateY(10px)}
+.tc-amber{background:var(--amber-50)}.tc-amber .ti{background:var(--amber)}
+@media(max-width:860px){.tilt{grid-template-columns:1fr}}
