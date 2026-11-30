@@ -626,10 +626,9 @@ h1,h2,h3{font-family:inherit}
  .ap-aura i,.ap-logo,.ap-sub,.mk-fx,.ap-glow{animation:none}
 }
 
-/* Logo nur noch oben in der Kopfzeile; Werdegang per Tipp auf den Namen */
-.ap-hero{padding-top:120px}
-.ap-nm{position:relative;display:inline-block;cursor:default;-webkit-tap-highlight-color:transparent}
-.ap-nm .hi{left:96%;top:-18px;font-family:inherit;font-style:normal;font-weight:600;font-size:18px;line-height:1.2;letter-spacing:0;white-space:nowrap}
-.ap-nm.say .hi{opacity:1;transform:none}
-.ap-nm.say{animation:logohop .8s ease}
-@media(max-width:860px){.ap-hero{padding-top:72px}.ap-nm .hi{left:auto;right:-6px;top:-34px;font-size:16px}}
+/* Startseite: Logo in der Mitte; Kopfzeile zeigt es erst beim Runterscrollen */
+.js .home header{background:rgba(255,255,255,0);border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .35s,border-color .35s}
+.js .home header .brand{opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .35s,transform .35s}
+.js .home.scrolled header{background:rgba(255,255,255,.8);border-bottom-color:rgba(0,0,0,.06);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px)}
+.js .home.scrolled header .brand{opacity:1;transform:none;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.js .home header,.js .home header .brand{transition:none}}
