@@ -21,7 +21,7 @@
 <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=e1a3eaac">
+<link rel="stylesheet" href="style.css?v=e9862b87">
 <script type="application/ld+json">
 [{"@context":"https://schema.org","@type":"WebSite","name":"Carl Remmes","alternateName":"carlremmes.com","url":"https://carlremmes.com/"},
 {"@context":"https://schema.org","@type":"Person","name":"Carl Remmes","url":"https://carlremmes.com/","email":"mailto:business@carlremmes.com","description":"Lehramtsstudent in Münster aus Rheine, gestaltet Workshops rund um Bildung, Technik und Vielfalt und engagiert sich ehrenamtlich.","knowsAbout":["Bildung","Kinder- und Jugendarbeit","Technik","Informatik","Vielfalt und Diversität","Amateurfunk"]}]
@@ -39,7 +39,7 @@ document.documentElement.classList.add('js');
 })();
 </script>
 </head>
-<body>
+<body class="home">
 
 <header>
   <div class="wrap nav">
@@ -54,7 +54,8 @@ document.documentElement.classList.add('js');
 
   <section class="ap-hero wrap">
     <div class="ap-aura" aria-hidden="true"><i></i><i></i><i></i></div>
-    <h1 data-r><span class="ap-nm">Carl Remmes<span class="hi" aria-hidden="true">Hi!</span></span></h1>
+    <div class="ap-icon" data-r aria-hidden="true"><span class="ap-logo"><i></i><i></i><i></i></span><span class="hi">Hi!</span></div>
+    <h1 data-r style="--d:.08s">Carl Remmes</h1>
     <p class="ap-sub" data-r style="--d:.16s">Bildung. Technik. Miteinander.</p>
     <p class="ap-lead" data-r style="--d:.24s">Ich komme aus Rheine und studiere Lehramt in Münster. Mich begeistern Bildung, Technik und die Arbeit mit Kindern und Jugendlichen – im Studium, in Workshops und im Ehrenamt.</p>
     <div class="ap-cta" data-r style="--d:.32s">
@@ -139,7 +140,7 @@ document.documentElement.classList.add('js');
 </dialog>
 <script>
 (function(){
-  var a=document.querySelector('.ap-nm'),h=a,d=document.getElementById('cv'),t,o;
+  var a=document.querySelector('.ap-icon'),h=a,d=document.getElementById('cv'),t,o;
   if(!h)return;
   h.addEventListener('click',function(){
     a.classList.remove('say');void a.offsetWidth;a.classList.add('say');
@@ -165,6 +166,13 @@ document.documentElement.classList.add('js');
   if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
   els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script>
+(function(){
+  var ic=document.querySelector('.ap-icon'),b=document.body;
+  if(!ic||!('IntersectionObserver' in window)){b.classList.add('scrolled');return}
+  new IntersectionObserver(function(es){b.classList.toggle('scrolled',!es[0].isIntersecting)},{rootMargin:'-60px 0px 0px 0px'}).observe(ic);
 })();
 </script>
 </body>
