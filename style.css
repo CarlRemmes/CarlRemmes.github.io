@@ -501,3 +501,74 @@ html.dr-open{overflow:hidden}
  .mrow{grid-template-columns:1fr}.mrow a{padding:14px 0;border-bottom:1px solid #E7E2D8}
 }
 @media(prefers-reduced-motion:reduce){.mc{animation:none!important}}
+
+/* ===== Neues Design: klar wie Apple / Uni Bielefeld ===== */
+:root{--ap-bg:#fff;--ap-gray:#f5f5f7;--ap-text:#1d1d1f;--ap-text2:#6e6e73;--ap-blue:#0071e3}
+body{background:var(--ap-bg);color:var(--ap-text)}
+header{background:rgba(255,255,255,.8)}
+.brand{font-size:19px;font-weight:600;letter-spacing:-.2px;gap:10px}
+.brand .ltile{width:36px;height:36px;border-radius:10px;transform:none}
+.brand .ltile .dots{transform:scale(.68)}
+h1,h2,h3{font-family:inherit}
+.ap .wrap{max-width:1024px}
+.ap h2{font-size:clamp(34px,4.6vw,48px);font-weight:700;letter-spacing:-.025em;line-height:1.08;text-align:center;margin:0 0 44px}
+/* Hero */
+.ap-hero{text-align:center;padding-top:88px;padding-bottom:96px}
+.ap-icon{position:relative;display:inline-block;margin-bottom:26px;cursor:pointer}
+.ap-logo{position:relative;display:block;width:96px;height:96px;border-radius:24px;background:linear-gradient(150deg,#3D97FF 0%,#0071e3 52%,#005ACA 100%);box-shadow:0 14px 30px rgba(0,80,170,.25),inset 0 2px 0 rgba(255,255,255,.3)}
+.ap-logo i{position:absolute;border-radius:50%;box-shadow:0 3px 8px rgba(0,30,90,.2)}
+.ap-logo i:nth-child(1){left:14%;top:25%;width:37%;height:37%;background:#fff}
+.ap-logo i:nth-child(2){left:38%;top:14%;width:27%;height:27%;background:#F5A623}
+.ap-logo i:nth-child(3){left:52%;top:40%;width:27%;height:27%;background:#2BC48F}
+.ap-icon .hi{left:78%;top:-30px;font-family:inherit;font-style:normal;font-weight:600;font-size:18px}
+.ap-icon.say .hi{opacity:1;transform:none}
+.ap-icon.say .ap-logo{animation:logohop .8s ease}
+.ap-hero h1{font-size:clamp(48px,8vw,88px);font-weight:700;letter-spacing:-.035em;line-height:1.02;margin:0 0 12px}
+.ap-sub{font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:0 0 20px;background:linear-gradient(90deg,#0071e3,#2BC48F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ap-lead{font-size:19px;line-height:1.55;color:var(--ap-text2);max-width:620px;margin:0 auto 34px}
+.ap-cta{display:flex;justify-content:center;align-items:center;gap:26px;flex-wrap:wrap}
+.ap-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ap-blue);color:#fff;text-decoration:none;font-size:17px;font-weight:500;padding:12px 24px;border-radius:980px;transition:background .2s}
+.ap-btn:hover{background:#0077ED}
+.ap-btn svg{width:20px;height:20px}
+.ap-more{display:inline-flex;align-items:center;gap:2px;color:var(--ap-blue);text-decoration:none;font-size:17px}
+.ap-more svg{width:18px;height:18px}
+.ap-more:hover{text-decoration:underline}
+/* Band „Was ich mache“ */
+.ap-band{background:var(--ap-gray);padding:88px 0 96px}
+.ap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ap-card{background:#fff;border-radius:24px;padding:34px 30px 32px}
+.ap-card h3{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0 0 10px}
+.ap-card p{font-size:17px;line-height:1.5;color:var(--ap-text2);margin:0}
+.ap-eyebrow{display:block;font-size:13px;font-weight:600;color:#b64400;margin:0 0 4px}
+.ap-ic{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;margin-bottom:22px;color:#fff}
+.ap-ic svg{width:24px;height:24px}
+.c-blue{background:var(--ap-blue)}.c-pink{background:#D4537E}.c-green{background:#1D9E75}.c-amber{background:#F5A623}
+/* Ehrenamt */
+.ap-sec{padding-top:96px}
+.ap-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ap-tiles a{position:relative;display:flex;flex-direction:column;height:100%;box-sizing:border-box;background:var(--ap-gray);border-radius:24px;padding:30px 30px 28px;text-decoration:none;color:inherit;transition:transform .25s,background .25s}
+.ap-tiles a:hover{transform:scale(1.015);background:#eeeef1}
+.ap-tiles b{font-size:19px;letter-spacing:-.01em;margin-bottom:4px}
+.ap-tiles small{font-size:15px;color:var(--ap-text2)}
+.ap-go{position:absolute;right:24px;top:28px;color:var(--ap-blue)}.ap-go svg{width:22px;height:22px}
+/* Kontakt */
+.ap-dark{background:#1d1d1f;color:#f5f5f7;border-radius:28px;text-align:center;padding:64px 28px 68px}
+.ap-dark h2{color:#fff;margin-bottom:14px}
+.ap-dark p{font-size:19px;color:#a1a1a6;margin:0 0 30px}
+.ap-dark .kc-link{color:#a1a1a6;text-decoration:none;border-bottom:1px solid rgba(161,161,166,.45)}
+.ap-dark .kc-link:hover{color:#fff;border-bottom-color:#fff}
+/* Fußzeile */
+.ft{margin-top:96px;background:var(--ap-gray);border-top:0;font-size:13px;color:var(--ap-text2)}
+.ft a{color:var(--ap-text2)}
+@media(max-width:860px){
+ .ap-hero{padding-top:56px;padding-bottom:64px}
+ .ap-logo{width:80px;height:80px;border-radius:20px}
+ .ap-lead{font-size:17px}
+ .ap-band{padding:64px 0 72px}
+ .ap-grid,.ap-tiles{grid-template-columns:1fr;gap:14px}
+ .ap-card{padding:28px 24px}
+ .ap-sec{padding-top:72px}
+ .ap h2{margin-bottom:30px}
+ .ap-dark{padding:48px 22px 52px;border-radius:24px}
+ .ft{margin-top:72px}
+}
