@@ -102,7 +102,32 @@ kbd.wide{padding:0 14px}
 @media (hover:none) and (pointer:coarse){.kgrid{display:none}.tgrid{display:grid}.kpanel h3::after{content:" & Bedienung"}}
 body.fokus header,body.fokus .rhead,body.fokus .below,body.fokus footer,body.fokus .kpanel,body.fokus .set{display:none}
 body.fokus .slot{height:clamp(200px,42vh,380px)}
-@media (max-width:720px){.push{margin-left:0}.row .btn{flex:1 1 auto;padding-left:14px;padding-right:14px}.play{flex-basis:100%}}
+.row2{display:flex;gap:8px;margin-left:auto}
+.setbox{background:none;margin:0}
+.setbox>summary{padding:6px 0;font-size:15px;color:var(--text-2);width:max-content;gap:10px;justify-content:flex-start}
+.setbox>summary::after{font-size:20px}
+.setbox .set{padding-top:6px}
+.slot,.btn,summary,.chk,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (max-width:720px){
+  .reader-hero{margin:8px 8px 0;border-radius:24px;padding:18px 12px 22px}
+  .rhead{margin-bottom:14px}
+  .rhead h1{font-size:30px;letter-spacing:-.6px;margin-bottom:6px}
+  .rhead p{font-size:15px}
+  .slot{height:clamp(170px,48vw,240px);border-radius:18px}
+  .slot::before{top:14px}.slot::after{bottom:14px}.hl.t{top:22px}.hl.b{bottom:22px}.hl{left:14px;right:14px}
+  .ctx{font-size:16px;min-height:2.6em}
+  .row{display:grid;grid-template-columns:1fr 1fr 2fr 1fr 1fr;gap:8px}
+  .row .btn{padding:0 6px;min-height:52px;font-size:20px}
+  .row .play{min-width:0;font-size:17px}
+  .row .lbl{display:none}
+  .row2{grid-column:1/-1;margin:0;display:grid;grid-template-columns:1fr 1fr}
+  .row2 .btn{font-size:15px;min-height:46px}
+  .rbar label{flex-basis:100%}
+  .pr{width:100%}
+  .pr input{flex:1;width:auto}
+  .rstat{font-size:13px}
+  .kpanel{padding:16px 18px}
+}
 </style>
 <main>
 <section class="reader-hero" aria-label="Lesefenster">
@@ -127,14 +152,16 @@ body.fokus .slot{height:clamp(200px,42vh,380px)}
         <div class="rstat"><span id="where">–</span><span id="left"></span></div>
       </div>
       <div class="row">
-        <button class="btn" id="bs" title="Satz zurück (Umschalt + Pfeil links)">« Satz</button>
+        <button class="btn" id="bs" title="Satz zurück (Umschalt + Pfeil links)" aria-label="Satz zurück">«<span class="lbl">&nbsp;Satz</span></button>
         <button class="btn" id="bw" title="Wort zurück (Pfeil links)" aria-label="Wort zurück">‹</button>
         <button class="btn btn-primary play" id="play">Start</button>
         <button class="btn" id="fw" title="Wort vor (Pfeil rechts)" aria-label="Wort vor">›</button>
-        <button class="btn" id="fs" title="Satz vor (Umschalt + Pfeil rechts)">Satz »</button>
-        <button class="btn push" id="pgbtn" title="Ganze Seite zeigen (S)">Ganze Seite</button>
-        <button class="btn" id="fok">Fokus</button>
+        <button class="btn" id="fs" title="Satz vor (Umschalt + Pfeil rechts)" aria-label="Satz vor"><span class="lbl">Satz&nbsp;</span>»</button>
+        <span class="row2"><button class="btn" id="pgbtn" title="Ganze Seite zeigen (S)">Ganze Seite</button>
+        <button class="btn" id="fok" title="Fokus (F)">Fokus</button></span>
       </div>
+      <details class="setbox" id="setbox">
+      <summary>Einstellungen</summary>
       <div class="set">
         <label class="wpm">Tempo <input type="range" id="wpm" min="100" max="700" step="10" value="250" aria-label="Wörter pro Minute"><span><b id="wpmv">250</b>/min</span></label>
         <label>Wörter pro Anzeige <select id="chunk" class="field"><option>1</option><option>2</option><option>3</option></select></label>
@@ -142,6 +169,7 @@ body.fokus .slot{height:clamp(200px,42vh,380px)}
         <label><input type="checkbox" class="chk" id="pp" checked> Bei Satzzeichen kurz warten</label>
         <label><input type="checkbox" class="chk" id="sc" checked> Bei Pause ganzen Satz zeigen</label>
       </div>
+      </details>
       <div class="kpanel" aria-labelledby="kh">
         <h3 id="kh">Tastenkürzel</h3>
         <ul class="kgrid">
@@ -328,7 +356,7 @@ function render(t){
   if(k>=t.length)k=Math.max(0,t.length-1);
   const l=t.slice(0,k),c=t.charAt(k),r=t.slice(k+1);
   L.textContent=l;C.textContent=c;R.textContent=r;
-  const half=slot.clientWidth/2-22,base0=Math.min(76,Math.max(30,slot.clientWidth*.09));
+  const half=slot.clientWidth/2-22,base0=Math.min(84,Math.max(40,slot.clientWidth*.125));
   cv.font=`700 ${base0}px ${FONT}`;
   const m=s=>cv.measureText(s).width,hc=m(c)/2;
   const sc=Math.min(1,half/Math.max(1,m(l)+hc),half/Math.max(1,m(r)+hc));
@@ -806,6 +834,6 @@ initSync();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
-<script>document.getElementById('hopen').onclick=()=>document.getElementById('file').click();</script>
+<script>document.getElementById('hopen').onclick=()=>document.getElementById('file').click();if(window.matchMedia('(min-width: 721px)').matches)document.getElementById('setbox').open=true;</script>
 </body>
 </html>

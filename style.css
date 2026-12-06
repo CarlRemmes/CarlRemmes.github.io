@@ -908,3 +908,4 @@ section.ap-hero.wrap{margin-top:0}
 .nw-sound[aria-pressed="true"] .nw-off{display:none}
 .nw-sound:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media (max-width:820px){#neu{padding-bottom:72px}.ap-new{grid-template-columns:1fr;gap:28px;padding:28px 22px}.nw-media{order:-1}}
+button.ap-more{background:none;border:0;padding:0;font:inherit;font-size:17px;cursor:pointer;-webkit-tap-highlight-color:transparent}

@@ -21,7 +21,7 @@
 <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=76df974b">
+<link rel="stylesheet" href="style.css?v=bc491077">
 <script type="application/ld+json">
 [{"@context":"https://schema.org","@type":"WebSite","name":"Carl Remmes","alternateName":"carlremmes.com","url":"https://carlremmes.com/"},
 {"@context":"https://schema.org","@type":"Person","name":"Carl Remmes","url":"https://carlremmes.com/","email":"mailto:business@carlremmes.com","description":"Lehramtsstudent in Münster aus Rheine, gestaltet Workshops rund um Bildung, Technik und Vielfalt und engagiert sich ehrenamtlich.","knowsAbout":["Bildung","Kinder- und Jugendarbeit","Technik","Informatik","Vielfalt und Diversität","Amateurfunk"]}]
@@ -73,7 +73,7 @@ document.documentElement.classList.add('js');
         <p>PDFs ruhig lesen, ein Wort nach dem anderen. Für Uni-Literatur und Sachbücher, kostenlos und ohne Konto. Deine Dateien bleiben auf deinem Gerät.</p>
         <div class="nw-cta">
           <a class="ap-btn" href="read/">Jetzt ausprobieren</a>
-          <a class="ap-more" href="read/#so">So funktioniert's <svg class="i" aria-hidden="true"xmlns="http://www.w3.org/2000/svg"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg></a>
+          <button class="ap-more nw-info" type="button" data-open="d-read" aria-haspopup="dialog">So funktioniert's <svg class="i" aria-hidden="true"xmlns="http://www.w3.org/2000/svg"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg></button>
         </div>
       </div>
       <div class="nw-media">
@@ -169,6 +169,35 @@ document.documentElement.classList.add('js');
     <li><b>Hochschule</b><span>Universität Münster, seit 2026</span></li>
   </ul>
   <p class="apd-note">Neben dem Studium bilde ich mich gern fort.</p>
+</dialog>
+<dialog id="d-read" class="apd" aria-labelledby="d-read-t">
+  <button class="apd-x" type="button" aria-label="Schließen"><svg class="i" aria-hidden="true"xmlns="http://www.w3.org/2000/svg"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg></button>
+  <span class="apd-eye c-t-blue">Neu · kostenlos</span>
+  <h2 id="d-read-t" tabindex="-1" autofocus>Wort für Wort</h2>
+  <p>Ein ruhiger Schnellleser für PDFs. Statt einer ganzen Seite siehst du immer nur ein Wort, immer an derselben Stelle. Deine Augen müssen nicht springen, und du bleibst leichter bei der Sache.</p>
+  <h3 class="apd-h">So geht's</h3>
+  <ul class="apd-list apd-offer">
+    <li><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg><span><b>PDF öffnen</b>Das ganze Buch, kein Zuschneiden nötig.</span></li>
+    <li><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg><span><b>Kapitel wählen</b>Aus den Lesezeichen des PDFs oder per Seitenzahl.</span></li>
+    <li><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg><span><b>Start drücken</b>Tempo frei wählbar. Mit „Ganze Seite“ siehst du jederzeit, wo du im Text bist.</span></li>
+  </ul>
+  <h3 class="apd-h apd-h2">Beispiele</h3>
+  <div class="apd-topics">
+    <div class="apd-chips" role="group" aria-label="Beispiele">
+      <button type="button" class="apd-chip" aria-expanded="false" aria-controls="rd-1">Seminar vorbereiten<span aria-hidden="true">+</span></button>
+      <button type="button" class="apd-chip" aria-expanded="false" aria-controls="rd-2">Quellen für die Hausarbeit<span aria-hidden="true">+</span></button>
+      <button type="button" class="apd-chip" aria-expanded="false" aria-controls="rd-3">Wenn der Kopf voll ist<span aria-hidden="true">+</span></button>
+    </div>
+    <p class="apd-exp" id="rd-1" hidden>Ein Kapitel aus dem Reader vor der Sitzung lesen: Kapitel wählen, Tempo auf etwa 220 Wörter pro Minute und bei schwierigen Stellen pausieren. Dann erscheint der ganze Satz.</p>
+    <p class="apd-exp" id="rd-2" hidden>Texte sichten und zitieren: Die ganze Seite zeigt die gedruckte Seitenzahl und markiert die Stelle. Ein Tipp auf ein Wort, und es geht dort weiter.</p>
+    <p class="apd-exp" id="rd-3" hidden>Kleine Abschnitte statt ganzer Kapitel: Fokus an, Audio-Takt auf leise und zehn Minuten lesen. Die Lesestelle bleibt gespeichert.</p>
+  </div>
+  <ul class="apd-facts">
+    <li><b>Kosten</b><span>Kostenlos, ohne Konto</span></li>
+    <li><b>Daten</b><span>PDFs bleiben auf deinem Gerät, nichts wird hochgeladen</span></li>
+    <li><b>Geräte</b><span>Mac, iPad und iPhone, auch offline als App</span></li>
+  </ul>
+  <div class="apd-foot"><a class="ap-btn apd-cta" href="read/">Jetzt ausprobieren</a></div>
 </dialog>
 
 <dialog id="d-workshops" class="apd" aria-labelledby="d-workshops-t">
