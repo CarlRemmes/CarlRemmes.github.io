@@ -27,6 +27,11 @@
 .rhead{max-width:640px;margin:0 auto 24px;text-align:center}
 .rhead h1{font-size:clamp(32px,5vw,52px);line-height:1.1;letter-spacing:-1px;margin:0 0 12px}
 .rhead p{font-size:clamp(16px,1.8vw,19px);color:var(--text-2);margin:0}
+.beta{display:inline-block;vertical-align:middle;font-size:14px;font-weight:600;letter-spacing:0;color:var(--amber-text,#8A5200);background:var(--amber-100);border-radius:999px;padding:4px 12px;transform:translateY(-6px)}
+.save-hint{display:flex;gap:10px;align-items:flex-start;max-width:640px;margin:14px auto 0;padding:12px 16px;border-radius:14px;background:#fff;font-size:15px;line-height:1.45;color:var(--text-2);text-align:left}
+.save-hint .i{flex:none;font-size:20px;color:var(--amber-dark);margin-top:1px}
+.save-hint b{color:var(--text)}
+@media (max-width:720px){.save-hint{font-size:14px;padding:10px 12px}.beta{font-size:12px;padding:3px 10px;transform:translateY(-4px)}}
 .reader{max-width:860px;margin:0 auto}
 button.btn{border:0;cursor:pointer;font-family:inherit;background:#fff;color:var(--text);min-height:44px;justify-content:center}
 button.btn-primary{background:var(--blue);color:#fff}
@@ -126,7 +131,7 @@ kbd.wide{padding:0 14px}
 .tgrid li{display:grid;font-size:15px;color:var(--text-2)}
 .tgrid b{color:var(--text);font-size:15px}
 @media (hover:none) and (pointer:coarse){.kgrid{display:none}.tgrid{display:grid}.kpanel h3::after{content:" & Bedienung"}}
-body.fokus header,body.fokus .rhead,body.fokus .below,body.fokus footer,body.fokus .kpanel,body.fokus .set{display:none}
+body.fokus header,body.fokus .rhead,body.fokus .save-hint,body.fokus .below,body.fokus footer,body.fokus .kpanel,body.fokus .set{display:none}
 body.fokus .slot{height:clamp(200px,42vh,380px)}
 .row2{display:flex;gap:8px;margin-left:auto}
 .setbox{background:none;margin:0}
@@ -158,8 +163,9 @@ body.fokus .slot{height:clamp(200px,42vh,380px)}
 <main>
 <section class="reader-hero" aria-label="Lesefenster">
   <div class="rhead">
-    <h1>Wort für Wort</h1>
+    <h1>Wort für Wort <span class="beta">Beta 1.0</span></h1>
     <p id="intro">PDFs und Texte ruhig lesen, ein Wort nach dem anderen. Ob Roman, Skript oder Artikel: Deine Augen bleiben auf einem Punkt, der Text kommt zu dir.</p>
+    <p class="save-hint"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"/><path d="M12 16h.01"/></svg><span><b>Beta-Hinweis:</b> Dein PDF wird nicht gespeichert und nicht hochgeladen. Wenn du die Seite neu lädst, öffne es einfach noch einmal. Deine letzte Lesestelle und deine Einstellungen merkt sich der Browser auf diesem Gerät.</span></p>
   </div>
   <div class="reader">
     <div class="slot" id="slot" tabindex="0" role="button" aria-label="Start oder Pause">
@@ -708,7 +714,7 @@ function renderLib(){
 }
 function setSync(mode){
   const el=$('sync');el.classList.toggle('on',mode==='on');
-  el.textContent=mode==='on'?'Synchronisiert über deinen Claude-Account: Bücher, Lesestellen und Einstellungen sind auf Mac, iPhone und iPad gleich.':mode==='wait'?'Verbindung wird hergestellt …':'Alles bleibt auf deinem Gerät: Deine PDFs werden nicht hochgeladen, die Lesestelle merkt sich dein Browser.';
+  el.textContent=mode==='on'?'Synchronisiert über deinen Claude-Account: Bücher, Lesestellen und Einstellungen sind auf Mac, iPhone und iPad gleich.':mode==='wait'?'Verbindung wird hergestellt …':'Beta 1.0: Dein PDF wird nicht gespeichert. Nach dem Neuladen einfach erneut öffnen, die Lesestelle bleibt auf diesem Gerät erhalten.';
   if(mode!=='on'){$('libh').textContent='PDF öffnen'}else $('libh').textContent='Deine Bücher';
 }
 let setTimer=0;
