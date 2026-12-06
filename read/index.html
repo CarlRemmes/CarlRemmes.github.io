@@ -31,7 +31,17 @@
 .save-hint{display:flex;gap:10px;align-items:flex-start;max-width:640px;margin:14px auto 0;padding:12px 16px;border-radius:14px;background:#fff;font-size:15px;line-height:1.45;color:var(--text-2);text-align:left}
 .save-hint .i{flex:none;font-size:20px;color:var(--amber-dark);margin-top:1px}
 .save-hint b{color:var(--text)}
+.save-hint .short{display:none}
 @media (max-width:720px){.save-hint{font-size:14px;padding:10px 12px}.beta{font-size:12px;padding:3px 10px;transform:translateY(-4px)}}
+/* Sobald ein eigener Text geladen ist: Kopf klein, Lesefenster nach oben */
+body.has-text .reader-hero{padding-top:clamp(14px,2vw,22px)}
+body.has-text .rhead{margin-bottom:12px}
+body.has-text .rhead h1{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.4px;margin:0}
+body.has-text #intro{display:none}
+body.has-text .save-hint{margin:4px auto 0;padding:0;background:none;font-size:13px;justify-content:center;align-items:center;gap:6px;color:var(--text-3)}
+body.has-text .save-hint .i{font-size:15px;margin:0}
+body.has-text .save-hint .long{display:none}
+body.has-text .save-hint .short{display:inline}
 .reader{max-width:860px;margin:0 auto}
 button.btn{border:0;cursor:pointer;font-family:inherit;background:#fff;color:var(--text);min-height:44px;justify-content:center}
 button.btn-primary{background:var(--blue);color:#fff}
@@ -63,7 +73,7 @@ button.btn:disabled{opacity:.4;cursor:default;transform:none}
 </header>
 
 <style>
-.slot{position:relative;background:var(--sbg,#fff);border-radius:var(--radius);height:clamp(150px,26vw,220px);display:flex;align-items:center;cursor:pointer;user-select:none;-webkit-user-select:none;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(11,74,139,.08)}
+.slot{scroll-margin-top:92px;position:relative;background:var(--sbg,#fff);border-radius:var(--radius);height:clamp(150px,26vw,220px);display:flex;align-items:center;cursor:pointer;user-select:none;-webkit-user-select:none;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(11,74,139,.08)}
 .slot::before,.slot::after{content:"";position:absolute;left:50%;width:3px;height:16px;border-radius:2px;background:var(--fcx,var(--amber));transform:translateX(-1.5px)}
 .slot::before{top:16px}.slot::after{bottom:16px}
 .hl{position:absolute;left:20px;right:20px;height:1px;background:var(--ln,var(--blue-100))}
@@ -80,14 +90,30 @@ body{--sy1:#0071e3;--sy2:#D6336C;--sy0:#9a9aa1}
 body[data-bg=dunkel]{--sy1:#5AA9FF;--sy2:#FF6B9A;--sy0:#7d8089;--ln:rgba(255,255,255,.14)}
 body[data-bg=warm]{--ln:#EADBC0}
 .rnote{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:14px 4px 0;font-size:15px;color:var(--text-2)}
-.ctx{min-height:3.2em;margin:14px 4px 0;font-size:17px;color:var(--text-2);transition:opacity .25s}
-.ctx mark{background:none;color:var(--fcx,var(--blue));font-weight:600}
 .set .swl{grid-column:1/-1}
-body.playing:not(.live) .ctx{opacity:0}
-.ctx .up{opacity:.45}
-.ctl{display:grid;gap:16px;margin-top:10px;transition:opacity .3s}
-body.playing .ctl{opacity:.18}
-body.playing .ctl:hover,body.playing .ctl:focus-within{opacity:1}
+.ctl{display:grid;gap:16px;transition:opacity .3s}
+.ctl1{margin-top:14px;gap:6px}.ctl2{margin-top:18px}
+body.playing .ctl,body.playing .ctabs{opacity:.18}
+body.playing .ctl:hover,body.playing .ctl:focus-within,body.playing .ctabs:hover,body.playing .ctabs:focus-within{opacity:1}
+/* Unter dem Wort: Satz, Seite oder nichts, immer nur eins */
+.reader{--ctxh:150px}
+.ctxp{margin-top:12px;background:var(--sbg,#fff);border-radius:var(--radius);overflow:hidden}
+.ctabs{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 16px 6px 6px;transition:opacity .3s}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--seg,var(--gray-50))}
+.seg button{border:0;background:none;font:inherit;font-size:14px;font-weight:600;min-height:38px;padding:0 15px;border-radius:999px;cursor:pointer;color:var(--text-3)}
+.seg button[aria-pressed=true]{background:var(--segon,#fff);color:var(--segtx,var(--text));box-shadow:0 1px 3px rgba(0,0,0,.13)}
+.seg button:disabled{opacity:.35;cursor:default}
+.seg button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.mlbl{font-size:13px;font-weight:600;color:var(--text-3);font-variant-numeric:tabular-nums}
+.ctxp[data-m=aus] .mlbl{visibility:hidden}
+.ctx{position:relative;min-height:calc(3.2em + 20px);max-height:var(--ctxh);overflow:auto;margin:0;padding:4px 18px 14px;font-size:17px;line-height:1.6;color:var(--wc,var(--text));scrollbar-width:none}
+.ctx::-webkit-scrollbar{display:none}
+.ctx .rd{opacity:.7}.ctx .up{opacity:.4}
+.ctx mark{background:none;color:var(--fcx,var(--blue));font-weight:700}
+body[data-bg=dunkel]{--seg:rgba(255,255,255,.08);--segon:#2a2d35;--segtx:#F2F2F5}
+body.fokus .ctl1 .btn:not(.btn-primary){background:var(--seg,var(--gray-50))}
+body.fokus .row2{grid-template-columns:1fr}
+body[data-bg=warm]{--seg:#F1E6D2;--segon:#FFFBF4}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .play{min-width:140px}
 .push{margin-left:auto}
@@ -109,27 +135,26 @@ input[type=range]{width:100%;accent-color:var(--blue);height:32px;margin:0}
 .sw button{width:40px;height:40px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
 .sw button[aria-pressed=true]{outline:3px solid var(--blue);outline-offset:2px}
 .sw button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.mini{position:relative;height:150px;margin-top:12px;border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.mini{position:relative;height:var(--ctxh);overflow:hidden;background:#fff;cursor:pointer;border-top:1px solid #EEF0F3}
 .mini::before,.mini::after{content:"";position:absolute;left:0;right:0;height:34px;z-index:2;pointer-events:none}
 .mini::before{top:0;background:linear-gradient(#fff,rgba(255,255,255,0))}.mini::after{bottom:0;background:linear-gradient(rgba(255,255,255,0),#fff)}
-.mwrap{position:absolute;left:0;top:0;right:0;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.mwrap{position:absolute;left:0;top:0;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .mwrap canvas{display:block}
-.mline{position:absolute;left:0;right:0;background:rgba(245,166,35,.22);mix-blend-mode:multiply;pointer-events:none}
+.mline{position:absolute;left:-3000px;right:-3000px;background:rgba(245,166,35,.22);mix-blend-mode:multiply;pointer-events:none}
 .mw{position:absolute;border-radius:3px;outline:2px solid var(--fcx,var(--blue));background:rgba(0,113,227,.1);pointer-events:none}
-.mlbl{position:absolute;right:10px;bottom:8px;z-index:3;font-size:12px;font-weight:600;background:rgba(255,255,255,.92);padding:2px 9px;border-radius:999px;color:#5c5c63}
-@media(max-width:720px){.mini{height:120px;border-radius:12px}}
+@media(max-width:720px){.reader{--ctxh:124px}.ctx{font-size:16px;padding:2px 14px 12px}.ctabs{padding-right:12px}}
 @media (prefers-reduced-motion:reduce){.mwrap{transition:none}}
-body.fokus .mini{width:100%;max-width:900px;margin:18px auto 0}
 /* Fokus: nur noch das Wort */
 #fprog{display:none}
 body.fokus #fprog{display:block;position:fixed;left:0;top:0;height:4px;width:0;background:var(--fcx,var(--blue));z-index:40;transition:width .2s linear}
 body.fokus .reader-hero{position:fixed;inset:0;z-index:30;margin:0;max-width:none;border-radius:0;background:var(--sbg,#fff);display:flex;flex-direction:column;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 16px max(110px,env(safe-area-inset-bottom))}
 body.fokus .reader{width:100%;max-width:1200px}
-body.fokus .rnote,body.fokus .rbar,body.fokus .setbox,body.fokus .kpanel,body.fokus .ctl>div:nth-child(2){display:none}
+body.fokus .rnote,body.fokus .ctl2,body.fokus .prog{display:none}
 body.fokus .slot{height:min(48vh,440px);box-shadow:none}
-body.fokus .ctx{text-align:center;max-width:62ch;margin:24px auto 0;color:var(--wc,var(--text-2));font-size:clamp(16px,2vw,20px)}
-body.fokus .ctl{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));padding:0 16px;max-width:760px;margin:0 auto;z-index:31}
-body.fokus.playing .ctl{opacity:0;pointer-events:none}
+body.fokus .ctxp{width:100%;max-width:760px;margin:22px auto 0}
+body.fokus .ctx{height:var(--ctxh);text-align:center;font-size:clamp(16px,2vw,19px)}
+body.fokus .ctl1{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));padding:0 16px;max-width:760px;margin:0 auto;z-index:31}
+body.fokus.playing .ctl1,body.fokus.playing .ctabs{opacity:0;pointer-events:none}
 body.fokus .row2 #pgbtn{display:none}
 body.fokus[data-bg=dunkel] .ctl .btn:not(.btn-primary){background:#2a2d35;color:#F2F2F5}
 .kpanel{background:#fff;border-radius:var(--radius);padding:22px 24px}
@@ -144,8 +169,8 @@ kbd.wide{padding:0 14px}
 .tgrid li{display:grid;font-size:15px;color:var(--text-2)}
 .tgrid b{color:var(--text);font-size:15px}
 @media (hover:none) and (pointer:coarse){.kgrid{display:none}.tgrid{display:grid}.kpanel h3::after{content:" & Bedienung"}}
-body.fokus header,body.fokus .rhead,body.fokus .save-hint,body.fokus .below,body.fokus footer,body.fokus .kpanel,body.fokus .set{display:none}
-body.fokus .slot{height:clamp(200px,42vh,380px)}
+body.fokus header,body.fokus .rhead,body.fokus .save-hint,body.fokus .below,body.fokus footer{display:none}
+body.fokus .slot{height:clamp(180px,38vh,360px)}
 .row2{display:flex;gap:8px;margin-left:auto}
 .setbox{background:none;margin:0}
 .setbox>summary{padding:6px 0;font-size:15px;color:var(--text-2);width:max-content;gap:10px;justify-content:flex-start}
@@ -178,7 +203,7 @@ body.fokus .slot{height:clamp(200px,42vh,380px)}
   <div class="rhead">
     <h1>Wort für Wort <span class="beta">Beta 1.0</span></h1>
     <p id="intro">PDFs und Texte ruhig lesen, ein Wort nach dem anderen. Ob Roman, Skript oder Artikel: Deine Augen bleiben auf einem Punkt, der Text kommt zu dir.</p>
-    <p class="save-hint"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"/><path d="M12 16h.01"/></svg><span><b>Beta-Hinweis:</b> Dein PDF wird nicht gespeichert und nicht hochgeladen. Wenn du die Seite neu lädst, öffne es einfach noch einmal. Deine letzte Lesestelle und deine Einstellungen merkt sich der Browser auf diesem Gerät.</span></p>
+    <p class="save-hint"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"/><path d="M12 16h.01"/></svg><span class="long"><b>Beta-Hinweis:</b> Dein PDF wird nicht gespeichert und nicht hochgeladen. Wenn du die Seite neu lädst, öffne es einfach noch einmal. Deine letzte Lesestelle und deine Einstellungen merkt sich der Browser auf diesem Gerät.</span><span class="short">Beta: Dein PDF wird nicht gespeichert. Nach dem Neuladen einfach neu öffnen.</span></p>
   </div>
   <div class="reader">
     <div class="slot" id="slot" tabindex="0" role="button" aria-label="Start oder Pause">
@@ -186,18 +211,8 @@ body.fokus .slot{height:clamp(200px,42vh,380px)}
       <div class="word" id="word"><span class="l"></span><span class="c"></span><span class="r"></span></div>
       <svg class="sylsvg" id="sylsvg" aria-hidden="true"></svg><div class="sylline" id="sylline" aria-hidden="true"></div>
     </div>
-    <div class="mini" id="mini" hidden role="button" tabindex="0" aria-label="Ausschnitt der Originalseite, öffnet die ganze Seite"><div class="mwrap" id="mwrap"><canvas id="mcv"></canvas><i class="mline" id="mline"></i><i class="mw" id="mw"></i></div><span class="mlbl" id="mlbl"></span></div>
     <p class="rnote" id="note" hidden><span></span><button class="btn btn-small" id="jump" hidden>Dorthin springen</button><button class="btn btn-small" id="again" hidden>Von vorn</button></p>
-    <p class="ctx" id="ctx" aria-live="polite"></p>
-    <div class="ctl">
-      <div class="rbar" id="bar" hidden>
-        <label id="chapwrap">Kapitel <select id="chap" class="field" aria-label="Kapitel wählen"></select></label>
-        <span class="pr">PDF-Seiten <input type="number" id="pf" class="field" min="1" inputmode="numeric" aria-label="Von Seite"> bis <input type="number" id="pt" class="field" min="1" inputmode="numeric" aria-label="Bis Seite"> <button class="btn" id="apply">OK</button></span>
-      </div>
-      <div>
-        <input type="range" id="pos" min="0" max="0" value="0" aria-label="Position im Text">
-        <div class="rstat"><span id="where">–</span><span id="left"></span></div>
-      </div>
+    <div class="ctl ctl1">
       <div class="row">
         <button class="btn" id="bs" title="Satz zurück (Umschalt + Pfeil links)" aria-label="Satz zurück">«<span class="lbl">&nbsp;Satz</span></button>
         <button class="btn" id="bw" title="Wort zurück (Pfeil links)" aria-label="Wort zurück">‹</button>
@@ -207,6 +222,21 @@ body.fokus .slot{height:clamp(200px,42vh,380px)}
         <span class="row2"><button class="btn" id="pgbtn" title="Ganze Seite zeigen (S)">Ganze Seite</button>
         <button class="btn" id="fok" title="Fokus (F)">Fokus</button></span>
       </div>
+      <div class="prog">
+        <input type="range" id="pos" min="0" max="0" value="0" aria-label="Position im Text">
+        <div class="rstat"><span id="where">–</span><span id="left"></span></div>
+      </div>
+    </div>
+    <div class="ctxp" id="ctxp">
+      <div class="ctabs"><div class="seg" role="group" aria-label="Unter dem Wort zeigen"><button type="button" data-cm="satz" title="Den aktuellen Satz mitlesen">Satz</button><button type="button" data-cm="seite" title="Ausschnitt der Originalseite, antippen für die ganze Seite">Seite</button><button type="button" data-cm="aus" title="Nichts außer dem Wort">Nur Wort</button></div><span class="mlbl" id="mlbl"></span></div>
+      <p class="ctx" id="ctx"></p>
+      <div class="mini" id="mini" hidden role="button" tabindex="0" aria-label="Ausschnitt der Originalseite, öffnet die ganze Seite"><div class="mwrap" id="mwrap"><canvas id="mcv"></canvas><i class="mline" id="mline"></i><i class="mw" id="mw"></i></div></div>
+    </div>
+    <div class="ctl ctl2">
+      <div class="rbar" id="bar" hidden>
+        <label id="chapwrap">Kapitel <select id="chap" class="field" aria-label="Kapitel wählen"></select></label>
+        <span class="pr">PDF-Seiten <input type="number" id="pf" class="field" min="1" inputmode="numeric" aria-label="Von Seite"> bis <input type="number" id="pt" class="field" min="1" inputmode="numeric" aria-label="Bis Seite"> <button class="btn" id="apply">OK</button></span>
+      </div>
       <details class="setbox" id="setbox">
       <summary>Einstellungen</summary>
       <div class="set">
@@ -214,9 +244,6 @@ body.fokus .slot{height:clamp(200px,42vh,380px)}
         <label>Wörter pro Anzeige <select id="chunk" class="field"><option>1</option><option>2</option><option>3</option></select></label>
         <label>Audio-Takt <select id="tk" class="field"><option value="off">Aus</option><option value="leise">Leise</option><option value="laut">Deutlich</option></select></label>
         <label><input type="checkbox" class="chk" id="pp" checked> Bei Satzzeichen kurz warten</label>
-        <label><input type="checkbox" class="chk" id="sc" checked> Bei Pause ganzen Satz zeigen</label>
-        <label><input type="checkbox" class="chk" id="lv" checked> Satz beim Lesen mitlaufen lassen</label>
-        <label><input type="checkbox" class="chk" id="mn" checked> Seitenausschnitt unter dem Fenster</label>
         <label>Silben <select id="sy" class="field"><option value="aus">Aus</option><option value="boegen">Silbenbögen</option><option value="zeile">Als Zeile darunter</option></select></label>
         <div class="swl"><span>Hintergrund</span><div class="sw" role="group" aria-label="Hintergrund"><button type="button" data-sw="bg" data-v="hell" style="--c:#fff" aria-label="Hell"></button><button type="button" data-sw="bg" data-v="warm" style="--c:#FBF3E4" aria-label="Warm"></button><button type="button" data-sw="bg" data-v="dunkel" style="--c:#15171c" aria-label="Dunkel"></button></div></div>
         <div class="swl"><span>Wort</span><div class="sw" role="group" aria-label="Farbe des Worts"><button type="button" data-sw="wc" data-v="auto" style="--c:linear-gradient(135deg,#1d1d1f 50%,#F2F2F5 50%)" aria-label="Automatisch"></button><button type="button" data-sw="wc" data-v="#0B4A8B" style="--c:#0B4A8B" aria-label="Dunkelblau"></button><button type="button" data-sw="wc" data-v="#5C3B1E" style="--c:#5C3B1E" aria-label="Braun"></button><button type="button" data-sw="wc" data-v="#2F5D50" style="--c:#2F5D50" aria-label="Dunkelgrün"></button><button type="button" data-sw="wc" data-v="#E8E6E1" style="--c:#E8E6E1" aria-label="Hellgrau für dunklen Hintergrund"></button></div></div>
@@ -239,6 +266,7 @@ body.fokus .slot{height:clamp(200px,42vh,380px)}
           <li><b>Aufs Lesefenster tippen</b><span>Start / Pause</span></li>
           <li><b>Ganze Seite</b><span>zeigt, wo du gerade bist</span></li>
           <li><b>Fokus</b><span>blendet alles andere aus</span></li>
+          <li><b>Satz · Seite · Nur Wort</b><span>was unter dem Wort mitläuft</span></li>
         </ul>
       </div>
     </div>
@@ -346,7 +374,10 @@ const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const slot=$('slot'),wordEl=$('word'),[L,C,R]=wordEl.children;
 const ctxEl=$('ctx'),pos=$('pos'),playBtn=$('play'),noteEl=$('note'),msgEl=$('msg');
-const st=Object.assign({wpm:250,chunk:1,pp:true,sc:true,tk:'off',sy:'aus',live:true,mini:true,wc:'auto',fc:'',bg:'hell'},store.get('wfw:set',{}));
+const st=Object.assign({wpm:250,chunk:1,pp:true,tk:'off',sy:'aus',cm:'',wc:'auto',fc:'',bg:'hell'},store.get('wfw:set',{}));
+const CMS=['satz','seite','aus'];
+if(!CMS.includes(st.cm))st.cm=st.mini===false?(st.live===false?'aus':'satz'):'seite';
+delete st.sc;delete st.live;delete st.mini;
 const SAMPLE='Willkommen beim Lesen Wort für Wort. Dieser kurze Beispieltext zeigt dir, wie das Lesefenster funktioniert. Deine Augen bleiben ruhig auf dem farbigen Buchstaben, und die Wörter kommen von selbst zu dir. Am Anfang läuft es etwas langsamer an, damit du nicht überrumpelt wirst. Nach einem Punkt wartet das Fenster länger, nach einem Komma ein bisschen. Lange Wörter wie Bildungswissenschaften bekommen ebenfalls mehr Zeit. Wenn du pausierst, siehst du darunter den ganzen Satz. Mit der Taste S oder dem Knopf Ganze Seite siehst du jederzeit, wo du gerade im Text bist. Wenn du magst, schalte den Audio-Takt ein, dann klickt jedes Wort leise mit. Starte am besten mit 200 bis 250 Wörtern pro Minute und steigere dich langsam. Lade jetzt unten dein eigenes PDF.';
 const ABBR=/^(z|B|d|h|u|a|o|S|s|f|ff|vgl|bzw|ca|etc|usw|Nr|Abb|Tab|Kap|Hrsg|hrsg|ebd|Jh|Dr|Prof|bspw|ggf|sog|insb|evtl|inkl|zit|Aufl|Bd|Vol|pp|ed|eds|al|i|e|v|Chr|Mio|Mrd)\.$/;
 const END=/[.!?…]["»«“”'’)\]]*$/;
@@ -438,7 +469,7 @@ function applyLook(){
   if(st.bg==='hell'||!BGS[st.bg])r.removeProperty('--sbg');else r.setProperty('--sbg',b.bg);
   if(HEX.test(st.wc))r.setProperty('--wc',st.wc);else if(st.bg==='hell'||!BGS[st.bg])r.removeProperty('--wc');else r.setProperty('--wc',b.ink);
   if(HEX.test(st.fc))r.setProperty('--fcx',st.fc);else r.removeProperty('--fcx');
-  document.body.dataset.bg=BGS[st.bg]?st.bg:'hell';document.body.classList.toggle('live',!!st.live);
+  document.body.dataset.bg=BGS[st.bg]?st.bg:'hell';
   document.querySelectorAll('[data-sw]').forEach(x=>x.setAttribute('aria-pressed',String((st[x.dataset.sw]||'')===x.dataset.v)));
 }
 /* Silben unter dem Wort: Bögen oder kleine Zeile; der farbige Buchstabe bleibt der Fokuspunkt */
@@ -489,14 +520,23 @@ function sentence(arr,k){
   for(let n=0;b<arr.length-1&&!isEnd(arr[b])&&n<60;n++)b++;
   return [a,b];
 }
+/* Unter dem Wort: entweder der Satz, die Originalseite oder nichts. Immer nur eins davon. */
+const cmode=()=>st.cm==='seite'&&!book?'satz':st.cm;
+function ctxUi(){
+  const m=cmode(),p=$('ctxp');if(p)p.dataset.m=m;
+  document.querySelectorAll('[data-cm]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.cm===m));if(b.dataset.cm==='seite')b.disabled=!book});
+  ctxEl.hidden=m!=='satz';
+  const ml=$('mlbl');if(ml)ml.textContent=words.length&&pages.length?'S. '+lbl(pages[i]):'';
+}
 function context(){
-  ctxEl.textContent='';
-  if(!words.length||!(playing?st.live:st.sc))return;
-  const [a,b]=sentence(words,i);
+  ctxEl.textContent='';ctxUi();
+  if(!words.length||cmode()!=='satz')return;
+  const [a,b]=sentence(words,i);let mk=null;
   for(let k=a;k<=b;k++){
-    if(k>=i&&k<i+st.chunk){const mk=document.createElement('mark');mk.textContent=words[k];ctxEl.append(mk,' ')}
+    if(k>=i&&k<i+st.chunk){const x=document.createElement('mark');x.textContent=words[k];ctxEl.append(x,' ');mk=mk||x}
     else{const x=document.createElement('span');x.className=k<i?'rd':'up';x.textContent=words[k];ctxEl.append(x,' ')}
   }
+  if(mk){const h=ctxEl.clientHeight,t=mk.offsetTop,lh=mk.offsetHeight;if(t+lh>ctxEl.scrollTop+h-4||t<ctxEl.scrollTop)ctxEl.scrollTop=Math.max(0,t-lh*1.2)}else ctxEl.scrollTop=0;
 }
 function stat(){
   const n=words.length;
@@ -505,39 +545,54 @@ function stat(){
   const fp=$('fprog');if(fp)fp.style.width=(n?Math.round(i/Math.max(1,n-1)*100):0)+'%';
   $('left').textContent=n?`${Math.round(i/Math.max(1,n-1)*100)} % · noch ${rest<1?'unter 1':de(Math.round(rest))} min`:'';
 }
-/* Zweiter Reader: Ausschnitt der Originalseite, läuft mit */
-const mini={page:0,vp:null,w:0,task:null,seq:0};
+/* Zweiter Reader: Ausschnitt der Originalseite, läuft mit. Auf die Textspalte gezoomt, damit man auch auf dem Handy etwas erkennt. */
+const mini={page:0,vp:null,w:0,task:null,seq:0,tx:0,colL:0,colR:0,fit:true};
 function miniUpdate(){
   const box=$('mini');if(!box)return;
-  const on=!!(book&&st.mini!==false&&words.length);box.hidden=!on;if(!on)return;
-  const ab=base+i,p=book.P[ab],W=$('mwrap').clientWidth;if(!W)return;
-  if(p!==mini.page||Math.abs(W-mini.w)>2||book!==mini.book){mini.page=p;mini.w=W;mini.book=book;mini.vp=null;miniRender(p,W);return}
+  const on=!!(book&&cmode()==='seite'&&words.length);box.hidden=!on;if(!on)return;
+  const ab=base+i,p=book.P[ab],W=box.clientWidth;if(!W)return;
+  if(p!==mini.page||Math.abs(W-mini.w)>2||book!==mini.book){mini.page=p;mini.w=W;mini.book=book;mini.vp=null;miniRender(p,W,ab);return}
   miniPlace(false);
 }
-async function miniRender(p,W){
+function colOf(p,ab){
+  const P=book.P;let a=ab,b=ab;while(a>0&&P[a-1]===p)a--;while(b<P.length-1&&P[b+1]===p)b++;
+  let x0=Infinity,x1=-Infinity,y=0;
+  for(let k=a;k<=b;k++){if(!book.BH[k])continue;const x=book.X[k];y=book.Y[k];if(x<x0)x0=x;if(x+book.BW[k]>x1)x1=x+book.BW[k]}
+  return x1>x0?{x0,x1,y}:null;
+}
+async function miniRender(p,W,ab){
   const seq=++mini.seq,b=book;
   try{
     const page=await b.doc.getPage(p);if(seq!==mini.seq)return;
-    const vp=page.getViewport({scale:W/page.getViewport({scale:1}).width}),dpr=Math.min(2,window.devicePixelRatio||1),c=document.createElement('canvas');
+    const v1=page.getViewport({scale:1}),col=colOf(p,ab),pad=14;
+    let cl=0,cr=v1.width;
+    if(col){const r=v1.convertToViewportRectangle([col.x0,col.y,col.x1,col.y]);cl=Math.max(0,Math.min(r[0],r[2])-pad);cr=Math.min(v1.width,Math.max(r[0],r[2])+pad)}
+    const s=Math.max(W<560?1.05:.5,Math.min(1.5,W/Math.max(40,cr-cl)));
+    const vp=page.getViewport({scale:s}),c=document.createElement('canvas');
+    const dpr=Math.min(2,window.devicePixelRatio||1,Math.sqrt(5e6/(vp.width*vp.height)));
     c.width=Math.floor(vp.width*dpr);c.height=Math.floor(vp.height*dpr);c.style.width=vp.width+'px';c.style.height=vp.height+'px';
     if(mini.task){try{mini.task.cancel()}catch(e){}}
     mini.task=page.render({canvasContext:c.getContext('2d'),viewport:vp,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null});
     await mini.task.promise;if(seq!==mini.seq)return;
-    c.id='mcv';$('mcv').replaceWith(c);mini.vp=vp;$('mlbl').textContent='S. '+lbl(p);miniPlace(true);
+    c.id='mcv';$('mcv').replaceWith(c);$('mwrap').style.width=vp.width+'px';
+    mini.vp=vp;mini.colL=cl*s;mini.colR=cr*s;mini.fit=mini.colR-mini.colL<=W+1;
+    mini.tx=mini.fit?-(mini.colL-(W-(mini.colR-mini.colL))/2):-mini.colL;
+    miniPlace(true);
   }catch(e){}
 }
 function miniPlace(jump){
   if(!mini.vp||!book)return;const ab=base+i;if(book.P[ab]!==mini.page||!book.BH[ab])return;
-  const H=$('mini').clientHeight,x=book.X[ab],y=book.Y[ab],w=Math.max(book.BW[ab],3),h=book.BH[ab];
+  const box=$('mini'),H=box.clientHeight,W=box.clientWidth,x=book.X[ab],y=book.Y[ab],w=Math.max(book.BW[ab],3),h=book.BH[ab];
   const r=mini.vp.convertToViewportRectangle([x,y-h*.28,x+w,y+h*.92]);
   const l0=Math.min(r[0],r[2]),t0=Math.min(r[1],r[3]),wd=Math.abs(r[2]-r[0]),hd=Math.abs(r[3]-r[1]);
   let ty=-(t0+hd/2-H/2);ty=Math.max(Math.min(0,ty),-(mini.vp.height-H));
-  const wrap=$('mwrap');wrap.style.transition=jump?'none':'';wrap.style.transform=`translateY(${ty.toFixed(1)}px)`;
+  if(!mini.fit){const m=W*.08;if(jump||l0<-mini.tx+m||l0+wd>-mini.tx+W-m)mini.tx=-(l0-W*.12);mini.tx=Math.min(-mini.colL,Math.max(-(mini.colR-W),mini.tx))}
+  const wrap=$('mwrap');wrap.style.transition=jump?'none':'';wrap.style.transform=`translate(${mini.tx.toFixed(1)}px,${ty.toFixed(1)}px)`;
   const mw=$('mw');mw.style.left=l0+'px';mw.style.top=t0+'px';mw.style.width=wd+'px';mw.style.height=hd+'px';
   const ml=$('mline');ml.style.top=(t0-3)+'px';ml.style.height=(hd+6)+'px';
 }
 function show(){
-  if(!words.length){render('');stat();ctxEl.textContent='';return}
+  if(!words.length){render('');stat();ctxEl.textContent='';ctxUi();miniUpdate();return}
   render(words.slice(i,i+st.chunk).join(' '));
   pos.value=i;stat();context();miniUpdate();
 }
@@ -601,7 +656,7 @@ function tick(){
     tick();
   },delay(i,st.chunk));
 }
-function play(){if(!words.length)return;audioOn();if(i>=words.length-1)i=0;playing=true;ramp=8;document.body.classList.add('playing');playBtn.textContent='Pause';note('');wake(true);tick()}
+function play(){if(!words.length)return;audioOn();if(!document.body.classList.contains('fokus')){const r=slot.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)slot.scrollIntoView({block:'start',behavior:'smooth'})}if(i>=words.length-1)i=0;playing=true;ramp=8;document.body.classList.add('playing');playBtn.textContent='Pause';note('');wake(true);tick()}
 function stop(){playing=false;clearTimeout(timer);document.body.classList.remove('playing');playBtn.textContent='Weiter';wake(false);saveLocal();saveRemote(true);show()}
 const toggle=()=>playing?stop():play();
 function go(k){if(!words.length)return;i=Math.max(0,Math.min(words.length-1,k));if(playing){clearTimeout(timer);tick()}else{show();saveLocal();saveRemote()}}
@@ -612,7 +667,7 @@ const msg=t=>{msgEl.textContent=t};
 
 function setText(ws,k){
   if(playing)stop();
-  book=null;base=0;words=ws;pages=[];key='wfw:pos:'+k;
+  book=null;base=0;words=ws;pages=[];key='wfw:pos:'+k;document.body.classList.toggle('has-text',k!=='beispiel');
   $('bar').hidden=true;
   pos.max=Math.max(0,words.length-1);
   const saved=store.get(key,0);
@@ -677,7 +732,7 @@ async function idOf(buf,f){try{const h=await crypto.subtle.digest('SHA-256',buf)
 const clampP=p=>Math.max(1,Math.min(book.n,Math.round(+p)||1));
 function openBook(b){
   if(playing)stop();
-  book=b;
+  book=b;document.body.classList.add('has-text');
   const loc=store.get('wfw:b:'+b.id,null),rem=remote.get(b.id);
   const s=[loc,rem].filter(Boolean).sort((x,y)=>(y.t||0)-(x.t||0))[0]||{};
   savedT=s.t||0;lastSent=-1;
@@ -791,21 +846,19 @@ function setSync(mode){
   if(mode!=='on'){$('libh').textContent='PDF öffnen'}else $('libh').textContent='Deine Bücher';
 }
 let setTimer=0;
-function saveSet(){store.set('wfw:set',st);if(!sync.settings)return;clearTimeout(setTimer);setTimer=setTimeout(()=>{sync.settings.set({wpm:st.wpm,chunk:st.chunk,pp:st.pp,sc:st.sc,tk:st.tk,sy:st.sy,live:st.live,mini:st.mini,wc:st.wc,fc:st.fc,bg:st.bg}).catch(()=>{})},1500)}
+function saveSet(){store.set('wfw:set',st);if(!sync.settings)return;clearTimeout(setTimer);setTimer=setTimeout(()=>{sync.settings.set({wpm:st.wpm,chunk:st.chunk,pp:st.pp,tk:st.tk,sy:st.sy,cm:st.cm,wc:st.wc,fc:st.fc,bg:st.bg}).catch(()=>{})},1500)}
 function applySet(o){
   if(o&&typeof o.wpm==='number')st.wpm=Math.max(100,Math.min(700,o.wpm));
   if(o&&[1,2,3].includes(o.chunk))st.chunk=o.chunk;
   if(o&&typeof o.pp==='boolean')st.pp=o.pp;
-  if(o&&typeof o.sc==='boolean')st.sc=o.sc;
   if(o&&['off','leise','laut'].includes(o.tk))st.tk=o.tk;
   if(o&&['aus','boegen','zeile'].includes(o.sy))st.sy=o.sy;
-  if(o&&typeof o.live==='boolean')st.live=o.live;
-  if(o&&typeof o.mini==='boolean')st.mini=o.mini;
+  if(o&&CMS.includes(o.cm))st.cm=o.cm;
   if(o&&(o.wc==='auto'||HEX.test(o.wc||'')))st.wc=o.wc;
   if(o&&(o.fc===''||HEX.test(o.fc||'')))st.fc=o.fc;
   if(o&&BGS[o.bg])st.bg=o.bg;
-  SY.value=st.sy;LV.checked=st.live;MN.checked=st.mini;applyLook();
-  WP.value=st.wpm;$('wpmv').textContent=st.wpm;CH.value=st.chunk;PP.checked=st.pp;SC.checked=st.sc;TK.value=st.tk;store.set('wfw:set',st);show();
+  SY.value=st.sy;applyLook();
+  WP.value=st.wpm;$('wpmv').textContent=st.wpm;CH.value=st.chunk;PP.checked=st.pp;TK.value=st.tk;store.set('wfw:set',st);show();
 }
 async function initSync(){
   const cl=window.claude;
@@ -942,19 +995,17 @@ $('bs').onclick=()=>{const s=sStart(i);go(s<i?s:sStart(Math.max(0,i-1)))};
 $('fs').onclick=()=>{let k=i;while(k<words.length-1&&!isEnd(words[k]))k++;go(k+1)};
 pos.oninput=()=>go(+pos.value);
 
-const WP=$('wpm'),CH=$('chunk'),PP=$('pp'),SC=$('sc'),TK=$('tk');
-WP.value=st.wpm;$('wpmv').textContent=st.wpm;CH.value=st.chunk;PP.checked=st.pp;SC.checked=st.sc;TK.value=['off','leise','laut'].includes(st.tk)?st.tk:'off';
+const WP=$('wpm'),CH=$('chunk'),PP=$('pp'),TK=$('tk');
+WP.value=st.wpm;$('wpmv').textContent=st.wpm;CH.value=st.chunk;PP.checked=st.pp;TK.value=['off','leise','laut'].includes(st.tk)?st.tk:'off';
 const setWpm=v=>{st.wpm=Math.max(100,Math.min(700,v));WP.value=st.wpm;$('wpmv').textContent=st.wpm;stat();saveSet()};
 WP.oninput=()=>setWpm(+WP.value);
 CH.onchange=()=>{st.chunk=+CH.value;saveSet();show()};
 PP.onchange=()=>{st.pp=PP.checked;saveSet()};
-SC.onchange=()=>{st.sc=SC.checked;saveSet();context()};
-const SY=$('sy'),LV=$('lv'),MN=$('mn');
+const SY=$('sy');
 if(st.sy==='farbig')st.sy='boegen';if(st.sy==='trennen')st.sy='zeile';if(!['aus','boegen','zeile'].includes(st.sy))st.sy='aus';if(!BGS[st.bg])st.bg='hell';if(st.wc!=='auto'&&!HEX.test(st.wc))st.wc='auto';if(st.fc&&!HEX.test(st.fc))st.fc='';
-SY.value=st.sy;LV.checked=!!st.live;MN.checked=st.mini!==false;
-MN.onchange=()=>{st.mini=MN.checked;saveSet();miniUpdate()};
+SY.value=st.sy;
+document.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{st.cm=b.dataset.cm;saveSet();show()});
 SY.onchange=()=>{st.sy=SY.value;saveSet();show()};
-LV.onchange=()=>{st.live=LV.checked;saveSet();applyLook();context()};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sw]');if(!b)return;st[b.dataset.sw]=b.dataset.v;saveSet();applyLook();show()});
 applyLook();
 TK.onchange=()=>{st.tk=TK.value;saveSet();audioOn();if(st.tk!=='off')setTimeout(()=>beat(false),60)};
