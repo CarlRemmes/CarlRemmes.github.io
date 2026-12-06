@@ -387,6 +387,9 @@ html.dr-open{overflow:hidden}
 .ft-legal{display:flex;gap:20px}
 .ft-legal a{color:var(--text-3);margin:0;padding:8px 0}
 .ft-legal a:hover{color:var(--blue)}
+.ft-ki{font-size:12px;line-height:1.5;color:var(--text-3);margin-top:2px;padding-bottom:6px}
+.ft-ki a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ft-ki a:hover{color:var(--blue)}
 
 /* Easter Egg: Avatar */
 .hero-ill .head{pointer-events:auto;cursor:pointer;transform-box:fill-box;transform-origin:50% 100%}
