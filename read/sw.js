@@ -1,6 +1,6 @@
 // Wort für Wort: hält /read offline verfügbar.
 // Bei jeder Änderung an den Dateien in /read die Versionsnummer erhöhen.
-const CACHE = 'wfw-read-v4';
+const CACHE = 'wfw-read-v5';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'lib/pdf.min.js', 'lib/pdf.worker.min.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', '../style.css', '../favicon.svg'];
 
