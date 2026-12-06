@@ -73,7 +73,9 @@ button.btn:disabled{opacity:.4;cursor:default;transform:none}
 .word .r{flex:1 1 0;text-align:left}
 .word .c{color:var(--fcx,var(--blue))}
 .word .sa{color:var(--sy1)}.word .sb{color:var(--sy2)}.word .sd{color:var(--sy0);font-weight:400}
-.word.syl .c{text-decoration:underline;text-decoration-color:var(--fcx,var(--amber));text-decoration-thickness:.08em;text-underline-offset:.14em}
+.sylsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sylsvg path{fill:none;stroke-linecap:round}.sylsvg .b1{stroke:var(--sy1)}.sylsvg .b2{stroke:var(--sy2)}
+.sylline{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);white-space:nowrap;text-align:center;font-size:clamp(14px,2vw,19px);font-weight:600;letter-spacing:.02em;color:var(--sy0);pointer-events:none}
 body{--sy1:#0071e3;--sy2:#D6336C;--sy0:#9a9aa1}
 body[data-bg=dunkel]{--sy1:#5AA9FF;--sy2:#FF6B9A;--sy0:#7d8089;--ln:rgba(255,255,255,.14)}
 body[data-bg=warm]{--ln:#EADBC0}
@@ -107,6 +109,17 @@ input[type=range]{width:100%;accent-color:var(--blue);height:32px;margin:0}
 .sw button{width:40px;height:40px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
 .sw button[aria-pressed=true]{outline:3px solid var(--blue);outline-offset:2px}
 .sw button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mini{position:relative;height:150px;margin-top:12px;border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.mini::before,.mini::after{content:"";position:absolute;left:0;right:0;height:34px;z-index:2;pointer-events:none}
+.mini::before{top:0;background:linear-gradient(#fff,rgba(255,255,255,0))}.mini::after{bottom:0;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.mwrap{position:absolute;left:0;top:0;right:0;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.mwrap canvas{display:block}
+.mline{position:absolute;left:0;right:0;background:rgba(245,166,35,.22);mix-blend-mode:multiply;pointer-events:none}
+.mw{position:absolute;border-radius:3px;outline:2px solid var(--fcx,var(--blue));background:rgba(0,113,227,.1);pointer-events:none}
+.mlbl{position:absolute;right:10px;bottom:8px;z-index:3;font-size:12px;font-weight:600;background:rgba(255,255,255,.92);padding:2px 9px;border-radius:999px;color:#5c5c63}
+@media(max-width:720px){.mini{height:120px;border-radius:12px}}
+@media (prefers-reduced-motion:reduce){.mwrap{transition:none}}
+body.fokus .mini{width:100%;max-width:900px;margin:18px auto 0}
 /* Fokus: nur noch das Wort */
 #fprog{display:none}
 body.fokus #fprog{display:block;position:fixed;left:0;top:0;height:4px;width:0;background:var(--fcx,var(--blue));z-index:40;transition:width .2s linear}
@@ -171,7 +184,9 @@ body.fokus .slot{height:clamp(200px,42vh,380px)}
     <div class="slot" id="slot" tabindex="0" role="button" aria-label="Start oder Pause">
       <div class="hl t"></div><div class="hl b"></div>
       <div class="word" id="word"><span class="l"></span><span class="c"></span><span class="r"></span></div>
+      <svg class="sylsvg" id="sylsvg" aria-hidden="true"></svg><div class="sylline" id="sylline" aria-hidden="true"></div>
     </div>
+    <div class="mini" id="mini" hidden role="button" tabindex="0" aria-label="Ausschnitt der Originalseite, öffnet die ganze Seite"><div class="mwrap" id="mwrap"><canvas id="mcv"></canvas><i class="mline" id="mline"></i><i class="mw" id="mw"></i></div><span class="mlbl" id="mlbl"></span></div>
     <p class="rnote" id="note" hidden><span></span><button class="btn btn-small" id="jump" hidden>Dorthin springen</button><button class="btn btn-small" id="again" hidden>Von vorn</button></p>
     <p class="ctx" id="ctx" aria-live="polite"></p>
     <div class="ctl">
@@ -201,7 +216,8 @@ body.fokus .slot{height:clamp(200px,42vh,380px)}
         <label><input type="checkbox" class="chk" id="pp" checked> Bei Satzzeichen kurz warten</label>
         <label><input type="checkbox" class="chk" id="sc" checked> Bei Pause ganzen Satz zeigen</label>
         <label><input type="checkbox" class="chk" id="lv" checked> Satz beim Lesen mitlaufen lassen</label>
-        <label>Silben <select id="sy" class="field"><option value="aus">Aus</option><option value="farbig">Farbig</option><option value="trennen">Mit Trennpunkten</option></select></label>
+        <label><input type="checkbox" class="chk" id="mn" checked> Seitenausschnitt unter dem Fenster</label>
+        <label>Silben <select id="sy" class="field"><option value="aus">Aus</option><option value="boegen">Silbenbögen</option><option value="zeile">Als Zeile darunter</option></select></label>
         <div class="swl"><span>Hintergrund</span><div class="sw" role="group" aria-label="Hintergrund"><button type="button" data-sw="bg" data-v="hell" style="--c:#fff" aria-label="Hell"></button><button type="button" data-sw="bg" data-v="warm" style="--c:#FBF3E4" aria-label="Warm"></button><button type="button" data-sw="bg" data-v="dunkel" style="--c:#15171c" aria-label="Dunkel"></button></div></div>
         <div class="swl"><span>Wort</span><div class="sw" role="group" aria-label="Farbe des Worts"><button type="button" data-sw="wc" data-v="auto" style="--c:linear-gradient(135deg,#1d1d1f 50%,#F2F2F5 50%)" aria-label="Automatisch"></button><button type="button" data-sw="wc" data-v="#0B4A8B" style="--c:#0B4A8B" aria-label="Dunkelblau"></button><button type="button" data-sw="wc" data-v="#5C3B1E" style="--c:#5C3B1E" aria-label="Braun"></button><button type="button" data-sw="wc" data-v="#2F5D50" style="--c:#2F5D50" aria-label="Dunkelgrün"></button><button type="button" data-sw="wc" data-v="#E8E6E1" style="--c:#E8E6E1" aria-label="Hellgrau für dunklen Hintergrund"></button></div></div>
         <div class="swl"><span>Fokuspunkt</span><div class="sw" role="group" aria-label="Farbe des Fokuspunkts"><button type="button" data-sw="fc" data-v="" style="--c:#0071e3" aria-label="Blau (Standard)"></button><button type="button" data-sw="fc" data-v="#E0352B" style="--c:#E0352B" aria-label="Rot"></button><button type="button" data-sw="fc" data-v="#F08A00" style="--c:#F08A00" aria-label="Orange"></button><button type="button" data-sw="fc" data-v="#1D9E75" style="--c:#1D9E75" aria-label="Grün"></button><button type="button" data-sw="fc" data-v="#7A4FD6" style="--c:#7A4FD6" aria-label="Lila"></button><button type="button" data-sw="fc" data-v="#D6336C" style="--c:#D6336C" aria-label="Pink"></button></div></div>
@@ -330,8 +346,8 @@ const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const slot=$('slot'),wordEl=$('word'),[L,C,R]=wordEl.children;
 const ctxEl=$('ctx'),pos=$('pos'),playBtn=$('play'),noteEl=$('note'),msgEl=$('msg');
-const st=Object.assign({wpm:250,chunk:1,pp:true,sc:true,tk:'off',sy:'aus',live:true,wc:'auto',fc:'',bg:'hell'},store.get('wfw:set',{}));
-const SAMPLE='Willkommen beim Lesen Wort für Wort. Dieser kurze Beispieltext zeigt dir, wie das Lesefenster funktioniert. Deine Augen bleiben ruhig auf dem roten Buchstaben, und die Wörter kommen von selbst zu dir. Am Anfang läuft es etwas langsamer an, damit du nicht überrumpelt wirst. Nach einem Punkt wartet das Fenster länger, nach einem Komma ein bisschen. Lange Wörter wie Bildungswissenschaften bekommen ebenfalls mehr Zeit. Wenn du pausierst, siehst du darunter den ganzen Satz. Mit der Taste S oder dem Knopf Ganze Seite siehst du jederzeit, wo du gerade im Text bist. Wenn du magst, schalte den Audio-Takt ein, dann klickt jedes Wort leise mit. Starte am besten mit 200 bis 250 Wörtern pro Minute und steigere dich langsam. Lade jetzt unten dein eigenes PDF.';
+const st=Object.assign({wpm:250,chunk:1,pp:true,sc:true,tk:'off',sy:'aus',live:true,mini:true,wc:'auto',fc:'',bg:'hell'},store.get('wfw:set',{}));
+const SAMPLE='Willkommen beim Lesen Wort für Wort. Dieser kurze Beispieltext zeigt dir, wie das Lesefenster funktioniert. Deine Augen bleiben ruhig auf dem farbigen Buchstaben, und die Wörter kommen von selbst zu dir. Am Anfang läuft es etwas langsamer an, damit du nicht überrumpelt wirst. Nach einem Punkt wartet das Fenster länger, nach einem Komma ein bisschen. Lange Wörter wie Bildungswissenschaften bekommen ebenfalls mehr Zeit. Wenn du pausierst, siehst du darunter den ganzen Satz. Mit der Taste S oder dem Knopf Ganze Seite siehst du jederzeit, wo du gerade im Text bist. Wenn du magst, schalte den Audio-Takt ein, dann klickt jedes Wort leise mit. Starte am besten mit 200 bis 250 Wörtern pro Minute und steigere dich langsam. Lade jetzt unten dein eigenes PDF.';
 const ABBR=/^(z|B|d|h|u|a|o|S|s|f|ff|vgl|bzw|ca|etc|usw|Nr|Abb|Tab|Kap|Hrsg|hrsg|ebd|Jh|Dr|Prof|bspw|ggf|sog|insb|evtl|inkl|zit|Aufl|Bd|Vol|pp|ed|eds|al|i|e|v|Chr|Mio|Mrd)\.$/;
 const END=/[.!?…]["»«“”'’)\]]*$/;
 const isEnd=w=>END.test(w)&&!ABBR.test(w)&&!/^\d{1,2}\.$/.test(w);
@@ -425,9 +441,34 @@ function applyLook(){
   document.body.dataset.bg=BGS[st.bg]?st.bg:'hell';document.body.classList.toggle('live',!!st.live);
   document.querySelectorAll('[data-sw]').forEach(x=>x.setAttribute('aria-pressed',String((st[x.dataset.sw]||'')===x.dataset.v)));
 }
+/* Silben unter dem Wort: Bögen oder kleine Zeile; der farbige Buchstabe bleibt der Fokuspunkt */
+function sylParts(t){const out=[];const re=/\p{L}+/gu;let m;while((m=re.exec(t))){let p=m.index;for(const x of syllables(m[0])){out.push([p,p+x.length]);p+=x.length}}return out}
+function drawSyl(t,k){
+  const svg=$('sylsvg'),line=$('sylline');if(!svg||!line)return;
+  svg.textContent='';line.textContent='';
+  if(!t||(st.sy!=='boegen'&&st.sy!=='zeile'))return;
+  const parts=sylParts(t);if(!parts.length)return;
+  const at=(i,end)=>{if(i<k||(end&&i===k))return[L.firstChild,i];if(i===k)return[C.firstChild,0];if(i===k+1&&end)return[C.firstChild,1];return[R.firstChild,i-k-1]};
+  const sr=slot.getBoundingClientRect(),fs=parseFloat(wordEl.style.fontSize)||48,NS='http://www.w3.org/2000/svg';
+  if(st.sy==='zeile'){
+    line.textContent=parts.map(([a,b])=>t.slice(a,b)).join(' · ');
+    try{const r=document.createRange(),s0=L.firstChild||C.firstChild,e0=R.firstChild||C.firstChild;r.setStart(s0,0);r.setEnd(e0,e0.length);const q=r.getBoundingClientRect();line.style.left=(q.left+q.width/2-sr.left).toFixed(1)+'px'}catch(e){}
+    return}
+  svg.setAttribute('viewBox',`0 0 ${sr.width} ${sr.height}`);
+  parts.forEach(([a,b],n)=>{
+    try{
+      const r=document.createRange(),[sn,so]=at(a,false),[en,eo]=at(b,true);if(!sn||!en)return;
+      r.setStart(sn,so);r.setEnd(en,eo);const q=r.getBoundingClientRect();if(!q.width)return;
+      const x1=q.left-sr.left+fs*.06,x2=q.right-sr.left-fs*.06,y=q.bottom-sr.top-fs*.06,d=fs*.22;
+      const pth=document.createElementNS(NS,'path');
+      pth.setAttribute('d',`M${x1.toFixed(1)} ${y.toFixed(1)} Q${((x1+x2)/2).toFixed(1)} ${(y+d*2).toFixed(1)} ${x2.toFixed(1)} ${y.toFixed(1)}`);
+      pth.setAttribute('class',n%2?'b2':'b1');pth.setAttribute('stroke-width',Math.max(2,fs*.055).toFixed(1));
+      svg.append(pth);
+    }catch(e){}
+  });
+}
 function render(t){
-  let cls=null;if(st.sy!=='aus'&&t){const sm=sylMark(t);t=sm.t;cls=sm.cls}
-  wordEl.classList.toggle('syl',st.sy==='farbig');
+  const cls=null;
   const lead=t.match(/^[^\p{L}\p{N}]*/u)[0].length;
   const core=t.slice(lead).replace(/[^\p{L}\p{N}]+$/u,'');
   let k=lead+(t.includes(' ')?Math.floor(core.length*.38):orp(core.length));
@@ -440,6 +481,7 @@ function render(t){
   const m=s=>cv.measureText(s).width,hc=m(c)/2;
   const sc=Math.min(1,half/Math.max(1,m(l)+hc),half/Math.max(1,m(r)+hc));
   wordEl.style.fontSize=(base0*sc).toFixed(1)+'px';
+  drawSyl(t,k);
 }
 function sentence(arr,k){
   let a=k,b=k;
@@ -463,10 +505,41 @@ function stat(){
   const fp=$('fprog');if(fp)fp.style.width=(n?Math.round(i/Math.max(1,n-1)*100):0)+'%';
   $('left').textContent=n?`${Math.round(i/Math.max(1,n-1)*100)} % · noch ${rest<1?'unter 1':de(Math.round(rest))} min`:'';
 }
+/* Zweiter Reader: Ausschnitt der Originalseite, läuft mit */
+const mini={page:0,vp:null,w:0,task:null,seq:0};
+function miniUpdate(){
+  const box=$('mini');if(!box)return;
+  const on=!!(book&&st.mini!==false&&words.length);box.hidden=!on;if(!on)return;
+  const ab=base+i,p=book.P[ab],W=$('mwrap').clientWidth;if(!W)return;
+  if(p!==mini.page||Math.abs(W-mini.w)>2||book!==mini.book){mini.page=p;mini.w=W;mini.book=book;mini.vp=null;miniRender(p,W);return}
+  miniPlace(false);
+}
+async function miniRender(p,W){
+  const seq=++mini.seq,b=book;
+  try{
+    const page=await b.doc.getPage(p);if(seq!==mini.seq)return;
+    const vp=page.getViewport({scale:W/page.getViewport({scale:1}).width}),dpr=Math.min(2,window.devicePixelRatio||1),c=document.createElement('canvas');
+    c.width=Math.floor(vp.width*dpr);c.height=Math.floor(vp.height*dpr);c.style.width=vp.width+'px';c.style.height=vp.height+'px';
+    if(mini.task){try{mini.task.cancel()}catch(e){}}
+    mini.task=page.render({canvasContext:c.getContext('2d'),viewport:vp,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null});
+    await mini.task.promise;if(seq!==mini.seq)return;
+    c.id='mcv';$('mcv').replaceWith(c);mini.vp=vp;$('mlbl').textContent='S. '+lbl(p);miniPlace(true);
+  }catch(e){}
+}
+function miniPlace(jump){
+  if(!mini.vp||!book)return;const ab=base+i;if(book.P[ab]!==mini.page||!book.BH[ab])return;
+  const H=$('mini').clientHeight,x=book.X[ab],y=book.Y[ab],w=Math.max(book.BW[ab],3),h=book.BH[ab];
+  const r=mini.vp.convertToViewportRectangle([x,y-h*.28,x+w,y+h*.92]);
+  const l0=Math.min(r[0],r[2]),t0=Math.min(r[1],r[3]),wd=Math.abs(r[2]-r[0]),hd=Math.abs(r[3]-r[1]);
+  let ty=-(t0+hd/2-H/2);ty=Math.max(Math.min(0,ty),-(mini.vp.height-H));
+  const wrap=$('mwrap');wrap.style.transition=jump?'none':'';wrap.style.transform=`translateY(${ty.toFixed(1)}px)`;
+  const mw=$('mw');mw.style.left=l0+'px';mw.style.top=t0+'px';mw.style.width=wd+'px';mw.style.height=hd+'px';
+  const ml=$('mline');ml.style.top=(t0-3)+'px';ml.style.height=(hd+6)+'px';
+}
 function show(){
   if(!words.length){render('');stat();ctxEl.textContent='';return}
   render(words.slice(i,i+st.chunk).join(' '));
-  pos.value=i;stat();context();
+  pos.value=i;stat();context();miniUpdate();
 }
 function delay(k0,n){
   const b0=60000/st.wpm;let t=0;
@@ -718,19 +791,20 @@ function setSync(mode){
   if(mode!=='on'){$('libh').textContent='PDF öffnen'}else $('libh').textContent='Deine Bücher';
 }
 let setTimer=0;
-function saveSet(){store.set('wfw:set',st);if(!sync.settings)return;clearTimeout(setTimer);setTimer=setTimeout(()=>{sync.settings.set({wpm:st.wpm,chunk:st.chunk,pp:st.pp,sc:st.sc,tk:st.tk,sy:st.sy,live:st.live,wc:st.wc,fc:st.fc,bg:st.bg}).catch(()=>{})},1500)}
+function saveSet(){store.set('wfw:set',st);if(!sync.settings)return;clearTimeout(setTimer);setTimer=setTimeout(()=>{sync.settings.set({wpm:st.wpm,chunk:st.chunk,pp:st.pp,sc:st.sc,tk:st.tk,sy:st.sy,live:st.live,mini:st.mini,wc:st.wc,fc:st.fc,bg:st.bg}).catch(()=>{})},1500)}
 function applySet(o){
   if(o&&typeof o.wpm==='number')st.wpm=Math.max(100,Math.min(700,o.wpm));
   if(o&&[1,2,3].includes(o.chunk))st.chunk=o.chunk;
   if(o&&typeof o.pp==='boolean')st.pp=o.pp;
   if(o&&typeof o.sc==='boolean')st.sc=o.sc;
   if(o&&['off','leise','laut'].includes(o.tk))st.tk=o.tk;
-  if(o&&['aus','farbig','trennen'].includes(o.sy))st.sy=o.sy;
+  if(o&&['aus','boegen','zeile'].includes(o.sy))st.sy=o.sy;
   if(o&&typeof o.live==='boolean')st.live=o.live;
+  if(o&&typeof o.mini==='boolean')st.mini=o.mini;
   if(o&&(o.wc==='auto'||HEX.test(o.wc||'')))st.wc=o.wc;
   if(o&&(o.fc===''||HEX.test(o.fc||'')))st.fc=o.fc;
   if(o&&BGS[o.bg])st.bg=o.bg;
-  SY.value=st.sy;LV.checked=st.live;applyLook();
+  SY.value=st.sy;LV.checked=st.live;MN.checked=st.mini;applyLook();
   WP.value=st.wpm;$('wpmv').textContent=st.wpm;CH.value=st.chunk;PP.checked=st.pp;SC.checked=st.sc;TK.value=st.tk;store.set('wfw:set',st);show();
 }
 async function initSync(){
@@ -846,6 +920,7 @@ $('pvprev').onclick=()=>{if(pvP>1){pvP--;renderPage()}};
 $('pvnext').onclick=()=>{if(book&&pvP<book.n){pvP++;renderPage()}};
 $('pvclose').onclick=closePage;
 $('pgbtn').onclick=openPage;
+if($('mini'))$('mini').onclick=openPage;
 
 /* Bedienung */
 $('file').onchange=e=>{addFile(e.target.files[0]);e.target.value=''};
@@ -874,9 +949,10 @@ WP.oninput=()=>setWpm(+WP.value);
 CH.onchange=()=>{st.chunk=+CH.value;saveSet();show()};
 PP.onchange=()=>{st.pp=PP.checked;saveSet()};
 SC.onchange=()=>{st.sc=SC.checked;saveSet();context()};
-const SY=$('sy'),LV=$('lv');
-if(!['aus','farbig','trennen'].includes(st.sy))st.sy='aus';if(!BGS[st.bg])st.bg='hell';if(st.wc!=='auto'&&!HEX.test(st.wc))st.wc='auto';if(st.fc&&!HEX.test(st.fc))st.fc='';
-SY.value=st.sy;LV.checked=!!st.live;
+const SY=$('sy'),LV=$('lv'),MN=$('mn');
+if(st.sy==='farbig')st.sy='boegen';if(st.sy==='trennen')st.sy='zeile';if(!['aus','boegen','zeile'].includes(st.sy))st.sy='aus';if(!BGS[st.bg])st.bg='hell';if(st.wc!=='auto'&&!HEX.test(st.wc))st.wc='auto';if(st.fc&&!HEX.test(st.fc))st.fc='';
+SY.value=st.sy;LV.checked=!!st.live;MN.checked=st.mini!==false;
+MN.onchange=()=>{st.mini=MN.checked;saveSet();miniUpdate()};
 SY.onchange=()=>{st.sy=SY.value;saveSet();show()};
 LV.onchange=()=>{st.live=LV.checked;saveSet();applyLook();context()};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sw]');if(!b)return;st[b.dataset.sw]=b.dataset.v;saveSet();applyLook();show()});
