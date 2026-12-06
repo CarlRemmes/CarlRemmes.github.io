@@ -346,7 +346,8 @@ document.documentElement.classList.add('js');
   var box=cv.parentNode,ctx=cv.getContext('2d'),W=0,H=0,dpr=1,run=false,raf=0,t0=null;
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   box.classList.add('live');
-  var SH=[{p:[[0,.72],[.18,.9],[.45,1],[.7,.74],[.88,.52],[1,.6]],o:1},{p:[[0,1],[.28,.62],[.281,.86],[.56,.46],[.561,.68],[.9,.12],[1,.06]],o:0},{p:[[0,.66],[1,.74]],o:1}],si=0,P=SH[0].p;
+  var SH=[{p:[[0,.72],[.18,.9],[.45,1],[.7,.74],[.88,.52],[1,.6]],o:1},{p:[[0,1],[.28,.62],[.281,.86],[.56,.46],[.561,.68],[.9,.12],[1,.06]],o:0},{p:[[0,.66],[1,.74]],o:1},{p:[[0,.64],[.07,.64],[.12,.16],[.44,.14],[.52,.36],[.76,.84],[1,.92]],o:1},{p:[[0,.84],[.06,.84],[.1,.7],[.5,.12],[.9,.7],[.94,.84],[1,.84]],o:0},{p:[[0,.26],[.05,.32],[.1,.26],[.15,.32],[.2,.27],[.38,.54],[.62,.94],[.82,.84],[.94,.5],[1,.14]],o:0},{p:[[0,.58],[.84,.8],[.85,.92],[1,.92]],o:1},{p:[[0,.9],[.08,.9],[.13,.66],[.22,.54],[.74,.48],[.8,.72],[1,.72]],o:1},{p:[[0,.42],[.2,.6],[.48,.4],[.6,.26],[.78,.38],[.94,.3],[1,.14]],o:0},{p:[[0,.8],[.07,.8],[.11,.6],[.17,.5],[.55,.26],[.58,.42],[.63,.42],[.66,.2],[.74,.33],[.83,.38],[.92,.33],[.98,.18],[1,.04]],o:0}],si=0,P=SH[0].p;
+  function next(){si=(si+1)%SH.length;P=SH[si].p}
   function prof(u){for(var i=1;i<P.length;i++){if(u<=P[i][0]){var a=P[i-1],b=P[i],k=(u-a[0])/(b[0]-a[0]),e=(1-Math.cos(Math.PI*k))/2;return a[1]+(b[1]-a[1])*e}}return P[P.length-1][1]}
   var N=58,BUILD=11,HOLD=1.8,FADE=.7,CYC=BUILD+HOLD+FADE;
   function size(){var r=box.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px'}
@@ -386,13 +387,13 @@ document.documentElement.classList.add('js');
     ctx.fillStyle='#d4a43c';ctx.beginPath();ctx.moveTo(hx-5,gy+36);ctx.lineTo(hx+5,gy+36);ctx.lineTo(hx+1.5,hy-1);ctx.lineTo(hx-1.5,hy-1);ctx.closePath();ctx.fill();
     if(li<N&&!rm){var gl=ctx.createRadialGradient(hx,hy,0,hx,hy,10);gl.addColorStop(0,'rgba(255,190,90,.75)');gl.addColorStop(1,'rgba(255,190,90,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(hx,hy,10,0,Math.PI*2);ctx.fill()}
   }
-  function loop(ts){if(!run)return;if(t0===null)t0=ts;draw((ts-t0)/1000);raf=requestAnimationFrame(loop)}
+  function loop(ts){if(!run)return;if(t0===null)t0=ts;var t=(ts-t0)/1000;if(t>=CYC){next();t0=ts;t=0}draw(t);raf=requestAnimationFrame(loop)}
   function start(){if(run||rm)return;run=true;raf=requestAnimationFrame(loop)}
   function stop(){run=false;cancelAnimationFrame(raf)}
   size();draw(rm?BUILD:0);
   window.addEventListener('resize',function(){size();if(!run)draw(rm?BUILD:0)});
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){es[0].isIntersecting?start():stop()}).observe(box)}else start();
-  box.addEventListener('click',function(){si=(si+1)%SH.length;P=SH[si].p;t0=null;if(rm)draw(BUILD)});
+  box.addEventListener('click',function(){next();t0=null;if(rm)draw(BUILD)});
 })();
 </script>
 <div class="egg-toast" role="status" aria-live="polite"></div>
