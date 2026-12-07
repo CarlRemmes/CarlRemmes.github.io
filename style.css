@@ -935,6 +935,17 @@ html.pr-lock{overflow:hidden}
 .lzc.pr-full{position:fixed;inset:0;z-index:1000;width:auto;height:auto;background:linear-gradient(180deg,#fbfbfd,#eef0f2);cursor:default;animation:prFull .22s ease-out}
 @media(max-width:860px){.lzc{width:156px;height:94px;right:10px;top:8px}}
 @media(prefers-reduced-motion:reduce){.lzc.pr-full{animation:none}}
+.ld-on .sold{display:none}
+.ldc{position:absolute;right:0;top:0;width:250px;height:142px;z-index:0;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.ldc canvas{display:block;width:100%;height:100%}
+.ldc:not(.pr-full) .pr-ui{top:8px;right:8px}
+.ldc:not(.pr-full) .pr-tog{display:none}
+.ldc:not(.pr-full) .pr-max{width:26px;height:26px}
+.ldc:not(.pr-full) .pr-max svg{width:15px;height:15px}
+.ldc:hover .pr-max{opacity:1}
+.ldc.pr-full{position:fixed;inset:0;z-index:1000;width:auto;height:auto;background:linear-gradient(180deg,#fbfbfd,#eef0f2);cursor:default;animation:prFull .22s ease-out}
+@media(max-width:860px){.ldc{width:182px;height:112px}}
+@media(prefers-reduced-motion:reduce){.ldc.pr-full{animation:none}}
 .egg-cf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
 .egg-toast{position:fixed;left:50%;bottom:28px;z-index:61;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:rgba(29,29,31,.92);color:#fff;font-size:15px;font-weight:500;padding:12px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:opacity .3s,transform .3s cubic-bezier(.2,.7,.2,1);white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
 .egg-toast.on{opacity:1;transform:translate(-50%,0)}
