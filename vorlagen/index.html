@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Vorlagen · Carl Remmes</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--t:#1d1d1f;--t2:#6e6e73;--blue:#0071e3}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--t);-webkit-font-smoothing:antialiased}
+.logo{position:relative;display:block;width:64px;height:64px;border-radius:17px;background:linear-gradient(150deg,#3D97FF 0%,#0071e3 52%,#005ACA 100%);box-shadow:0 12px 26px rgba(0,80,170,.25)}
+.logo i{position:absolute;border-radius:50%}
+.logo i:nth-child(1){left:14%;top:25%;width:37%;height:37%;background:#fff}
+.logo i:nth-child(2){left:38%;top:14%;width:27%;height:27%;background:#F5A623}
+.logo i:nth-child(3){left:52%;top:40%;width:27%;height:27%;background:#2BC48F}
+#lock{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#lock h1{font-size:32px;letter-spacing:-.02em;margin:22px 0 6px}
+#lock p{color:var(--t2);margin:0 0 26px;font-size:16px}
+#lock form{display:flex;gap:10px;width:min(360px,100%)}
+#lock input[type=password]{flex:1;min-width:0;font:inherit;font-size:17px;padding:13px 16px;border-radius:14px;border:1px solid #d2d2d7;background:#fff;outline:none}
+#lock input[type=password]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,113,227,.15)}
+.btn{font:inherit;font-size:16px;font-weight:500;border:0;border-radius:980px;padding:12px 20px;background:var(--blue);color:#fff;cursor:pointer}
+.btn.ghost{background:#e8e8ed;color:var(--t)}
+.btn.small{font-size:14px;padding:8px 14px}
+#lock label{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--t2)}
+#err{color:#d70015;font-size:14px;min-height:20px;margin-top:10px}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+#app{display:none;max-width:980px;margin:0 auto;padding:36px 20px 80px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.top .logo{width:44px;height:44px;border-radius:12px}
+.top h1{font-size:26px;letter-spacing:-.02em;margin:0;flex:1}
+.lead{color:var(--t2);font-size:15px;line-height:1.5;margin:0 0 34px 58px}
+.grp{margin-bottom:34px}
+.grp h2{font-size:15px;font-weight:600;color:var(--t2);margin:0 0 12px 4px;text-transform:uppercase;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.vk{display:flex;align-items:flex-start;gap:14px;background:var(--card);border-radius:18px;padding:16px 18px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.vk:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.07)}
+.vk:focus-visible{outline:3px solid rgba(0,113,227,.5);outline-offset:2px}
+.ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.ic svg{width:22px;height:22px}
+.vk b{display:block;font-size:16px;font-weight:600;line-height:1.25}
+.vk small{display:block;font-size:13.5px;color:var(--t2);line-height:1.4;margin-top:3px}
+.tag{margin-left:auto;flex:none;font-style:normal;font-size:12px;font-weight:600;color:var(--t2);background:#f0f0f3;border-radius:999px;padding:3px 9px}
+.note{font-size:13px;color:var(--t2);text-align:center;margin-top:40px;line-height:1.6}
+@media(max-width:520px){.lead{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}.vk{transition:none}}
+</style>
+</head>
+<body>
+<div id="lock">
+  <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+  <h1>Vorlagen</h1>
+  <p>Bitte Passwort eingeben.</p>
+  <form id="f" autocomplete="off">
+    <input id="pw" type="password" placeholder="Passwort" aria-label="Passwort" autofocus>
+    <button class="btn" type="submit">Öffnen</button>
+  </form>
+  <label><input id="keep" type="checkbox"> Auf diesem Gerät merken</label>
+  <div id="err" role="alert"></div>
+</div>
+<div id="app">
+  <div class="top">
+    <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+    <h1>Vorlagen</h1>
+    <button class="btn ghost small" id="lockbtn" type="button">Sperren</button>
+  </div>
+  <p class="lead">Leere Vorlagen für Workshops und Angebote. Zum Ausfüllen am besten eine Kopie anlegen lassen, dann bleibt die Vorlage leer. Export als Word oder PDF geht direkt im Dokument.</p>
+  <div id="list"></div>
+  <p class="note">Die Vorlagen öffnen sich in Claude und sind nur für dich sichtbar.</p>
+</div>
+<script>
+const BLOB={"s": "hwrunz72b1Wy0Z+c3EjF6Q==", "i": "bUgN33Z/STtRVa47", "n": 250000, "c": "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"};
+const ICONS={"file-description": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\"/><path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z\"/><path d=\"M9 17h6\"/><path d=\"M9 13h6\"/>", "receipt": "<path d=\"M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2\"/>", "file-check": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\"/><path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z\"/><path d=\"M9 15l2 2l4 -4\"/>", "mail": "<path d=\"M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z\"/><path d=\"M3 7l9 6l9 -6\"/>", "list-check": "<path d=\"M3.5 5.5l1.5 1.5l2.5 -2.5\"/><path d=\"M3.5 11.5l1.5 1.5l2.5 -2.5\"/><path d=\"M3.5 17.5l1.5 1.5l2.5 -2.5\"/><path d=\"M11 6l9 0\"/><path d=\"M11 12l9 0\"/><path d=\"M11 18l9 0\"/>", "message-circle": "<path d=\"M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1\"/>", "file-text": "<path d=\"M14 3v4a1 1 0 0 0 1 1h4\"/><path d=\"M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z\"/><path d=\"M9 9l1 0\"/><path d=\"M9 13l6 0\"/><path d=\"M9 17l6 0\"/>", "presentation": "<path d=\"M3 4l18 0\"/><path d=\"M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10\"/><path d=\"M12 16l0 4\"/><path d=\"M9 20l6 0\"/><path d=\"M8 12l3 -3l2 2l3 -3\"/>"};
+const COLORS={'Geschäftlich':'#0071e3','Workshop-Ablauf':'#1D9E75','Unterricht':'#F5A623'};
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let DATA=null;const PK='cr-vorlagen-pw';
+async function openWith(pw){
+ const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(BLOB.s),iterations:BLOB.n,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(BLOB.i)},key,b64(BLOB.c));
+ DATA=JSON.parse(dec.decode(plain));
+}
+function render(){
+ const L=document.getElementById('list');L.innerHTML='';
+ DATA.forEach(g=>{
+  const s=document.createElement('section');s.className='grp';const h=document.createElement('h2');h.textContent=g.g;s.appendChild(h);
+  const grid=document.createElement('div');grid.className='grid';
+  g.items.forEach(it=>{
+   const a=document.createElement('a');a.className='vk';a.href=it.u;a.target='_blank';a.rel='noopener noreferrer';
+   const ic=document.createElement('span');ic.className='ic';ic.style.background=COLORS[g.g]||'#0071e3';
+   ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[it.ic]||'')+'</svg>';
+   const tx=document.createElement('span');const b=document.createElement('b');b.textContent=it.t;const sm=document.createElement('small');sm.textContent=it.d;tx.append(b,sm);
+   const tg=document.createElement('em');tg.className='tag';tg.textContent=it.k;
+   a.append(ic,tx,tg);grid.appendChild(a)});
+  s.appendChild(grid);L.appendChild(s)});
+}
+function show(){document.getElementById('lock').style.display='none';document.getElementById('app').style.display='block';render()}
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const pw=document.getElementById('pw').value;
+ try{await openWith(pw);if(document.getElementById('keep').checked){try{localStorage.setItem(PK,pw)}catch(e){}}
+  try{sessionStorage.setItem(PK,pw)}catch(e){}show()}
+ catch(err){const f=document.getElementById('f');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');document.getElementById('err').textContent='Falsches Passwort.'}});
+document.getElementById('lockbtn').addEventListener('click',()=>{try{localStorage.removeItem(PK);sessionStorage.removeItem(PK)}catch(e){}location.reload()});
+(async()=>{let pw=null;try{pw=sessionStorage.getItem(PK)||localStorage.getItem(PK)}catch(e){}
+ if(pw){try{await openWith(pw);show()}catch(e){}}})();
+</script>
+</body>
+</html>
